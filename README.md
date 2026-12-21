@@ -9,6 +9,8 @@ Siden ligger på **https://daugaard92.github.io/Opskriftsprogram/**.
 | Fil | Indhold |
 |---|---|
 | `index.html` | Hele programmet i én fil (HTML, CSS og JavaScript). Al tekst er på dansk. |
+| `library.json` | Opskrifterne fra kogebøgerne: ingredienser i danske mål, sidehenvisning, kategorier og kost. |
+| `photos/` | Billeder til bogopskrifterne: enkeltbilleder og samlede billedark (`pk1.webp` osv.) med fotografens navn og licens i `library.json`. |
 | `privatliv.html` | Privatlivspolitik, som Googles samtykkeskærm kan linke til. |
 | `.nojekyll` | Får GitHub Pages til at servere filerne, som de er. |
 

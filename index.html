@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Opskrifter</title>
-<meta name="claude:search" content="En personlig opskriftsbog i browseren: gem egne madopskrifter med billeder, kategorier og mærker, søg og filtrer, skaler portioner, lav mad trin for trin med timere, læg en madplan for ugen og byg en samlet indkøbsliste. Tomatrødt hovedfelt med en dampende gryde, hvide kort med farvede kategorimotiver. Ligner en digital kogebog eller en opskriftsapp.">
+<meta name="claude:search" content="En personlig dansk opskriftsbog med 890 opskrifter fra nitten kogebøger (ingredienser i danske mål, sidehenvisninger) fotos med fri licens eller tegnede retter på hver opskrift og plads til egne opskrifter med egne fotos, kategorier, kost, allergener og mærker. Log ind for at gemme i din konto, slet de opskrifter du ikke vil beholde, søg og filtrer på bog og kost, skaler portioner, lav madplan og indkøbsliste. Tomatrødt hovedfelt med en dampende gryde, hvide kort med farvede kategorimotiver. Ligner en digital kogebog eller en opskriftsapp.">
 <meta name="theme-color" content="#d9412b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Opskrifter">
@@ -145,6 +145,8 @@ a{color:inherit}
 .media img.ld{opacity:1}
 .card:hover .media img,.card:hover .art svg{transform:scale(1.05)}
 .art{position:absolute;inset:0;display:grid;place-items:center;background:var(--c);background-image:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.6px);background-size:16px 16px}
+.art.dish svg{width:74%}
+.dhero .art.dish svg{width:min(34%,300px)}
 .art svg{width:58%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 8px 10px rgba(0,0,0,.15))}
 .badge{position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.94);color:#1f1a17;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:750;display:inline-flex;align-items:center;gap:6px}
 .badge .sw{width:9px;height:9px;border-radius:3px;background:var(--c)}
@@ -178,6 +180,9 @@ a{color:inherit}
 .dhero .pic{position:absolute;inset:0}
 .dhero .pic img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
 .dhero .pic img.ld{opacity:1}
+.dhero .pic.lib{inset:auto;right:6%;top:54%;width:min(34%,380px);aspect-ratio:4/3;transform:translateY(-50%) rotate(-2.5deg);border:6px solid #fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.dhero .pic.lib::after{display:none}
+@media (max-width:600px){.dhero .pic.lib{width:44%;top:70px;right:4%;transform:rotate(-2.5deg);border-width:4px;border-radius:14px}}
 .dhero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.72))}
 .dhero .art{position:absolute;inset:0;background-size:22px 22px}
 .dhero .art svg{width:min(46%,340px);position:absolute;right:6%;top:50%;transform:translateY(-50%) rotate(-6deg);animation:floaty 6s ease-in-out infinite}
@@ -424,6 +429,28 @@ dialog::backdrop{background:rgba(25,12,6,.5);backdrop-filter:blur(3px);animation
   .dhero{background:#fff!important;color:#000}.dhero .pic,.dhero .art{display:none}.dhero .wrap{min-height:0;padding-bottom:10px}.dhero h1,.dhero .lead{text-shadow:none;color:#000}
   .facts{margin-top:0;box-shadow:none}.panel{border:0;padding:0}.dgrid{grid-template-columns:1fr 1.4fr}.ingp{position:static}
 }
+/* Valg af flere kort, bøger og ekstra oplysninger */
+.card .ck{position:absolute;right:8px;top:8px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);border:2.5px solid var(--tom);color:#fff;display:grid;place-items:center;pointer-events:none}
+.card .ck .ico{opacity:0}.card.sel .ck{background:var(--tom)}.card.sel .ck .ico{opacity:1}
+.card.sel{outline:3px solid var(--tom);outline-offset:2px}
+.selmode .card .fav{display:none}
+.selbar{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:20;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--paper);border:1.5px solid var(--tom);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);margin-bottom:14px}
+.selbar b{flex:1;min-width:120px}
+.moreb{display:flex;justify-content:center;margin:26px 0 8px}
+.cbook{font-size:13px;color:var(--muted)}
+.attrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:18px 0 4px}
+.attrs>div{background:var(--wash);border-radius:14px;padding:10px 14px}
+.attrs .k{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.attrs .v{display:block;font-weight:600}
+.attrs small{color:var(--muted);font-weight:500}
+.booknote{background:var(--wash);border-radius:14px;padding:14px 16px;color:var(--muted)}
+.bookrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.bookrow>span{flex:1;min-width:180px}
+.bookrow small{display:block;color:var(--muted)}
+.edsep{font:650 18px/1.2 var(--serif);margin:10px 0 -4px;padding-top:14px;border-top:1px solid var(--line)}
+.ckrow{display:flex;gap:18px;flex-wrap:wrap}
+.ckrow label{display:inline-flex;gap:8px;align-items:center;font-weight:600;min-height:44px}
+.ckrow input{width:20px;height:20px;accent-color:var(--tom)}
 </style>
 </head>
 <body>
@@ -463,6 +490,8 @@ dialog::backdrop{background:rgba(25,12,6,.5);backdrop-filter:blur(3px);animation
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
   <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.7-4.3M4 4v4h4M4 13a8 8 0 0 0 14.7 4.3M20 20v-4h-4"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15 0 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-10"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
 </svg>
 
 <header class="top">
@@ -517,6 +546,27 @@ dialog::backdrop{background:rgba(25,12,6,.5);backdrop-filter:blur(3px);animation
       <div class="fld"><label for="ed-steps">Fremgangsmåde <span class="hint">ét trin pr. linje. Tider som "20 min" bliver til timere</span></label><textarea class="inp" id="ed-steps" rows="8" placeholder="Hak løg og hvidløg.&#10;Brun kødet i en gryde.&#10;Tilsæt tomaterne og lad det simre i 20 min."></textarea></div>
       <div class="fld"><label for="ed-notes">Noter og tips <span class="hint">valgfri</span></label><textarea class="inp" id="ed-notes" rows="3" style="min-height:80px" placeholder="Kan fryses. Godt med ekstra chili."></textarea></div>
       <div class="fld"><label for="ed-src">Kilde <span class="hint">link eller bog, valgfri</span></label><input class="inp" id="ed-src" placeholder="https://… eller Mormors kogebog s. 42" autocomplete="off"></div>
+      <h3 class="edsep">Flere oplysninger</h3>
+      <div class="g2">
+        <div class="fld"><label for="ed-book">Fra bogen</label><select class="inp" id="ed-book"></select></div>
+        <div class="fld"><label for="ed-page">Side <span class="hint">valgfri</span></label><input class="inp" id="ed-page" type="number" min="1" inputmode="numeric" placeholder="42"></div>
+      </div>
+      <div class="g2">
+        <div class="fld"><label for="ed-yield">Giver <span class="hint">fx 12 stk. eller 1 tærte</span></label><input class="inp" id="ed-yield" placeholder="4 personer" autocomplete="off"></div>
+        <div class="fld"><label for="ed-rest">Hvile- eller ventetid <span class="hint">min</span></label><input class="inp" id="ed-rest" type="number" min="0" inputmode="numeric" placeholder="60"></div>
+      </div>
+      <div class="g2">
+        <div class="fld"><label for="ed-cuisine">Køkken <span class="hint">fx dansk, italiensk</span></label><input class="inp" id="ed-cuisine" placeholder="Italiensk" autocomplete="off"></div>
+        <div class="fld"><label for="ed-season">Sæson</label><select class="inp" id="ed-season"><option value="">Ikke angivet</option><option>Hele året</option><option>Forår</option><option>Sommer</option><option>Efterår</option><option>Vinter</option><option>Jul</option></select></div>
+      </div>
+      <div class="fld"><span class="l">Kost</span><div class="seg" id="ed-diet" role="group" aria-label="Kost"><button type="button" data-v="vegetar">Vegetar</button><button type="button" data-v="vegansk">Vegansk</button><button type="button" data-v="glutenfri">Glutenfri</button><button type="button" data-v="mælkefri">Mælkefri</button></div></div>
+      <div class="fld"><label for="ed-main">Hovedingredienser <span class="hint">adskil med komma</span></label><input class="inp" id="ed-main" placeholder="Kylling, ris, citron" autocomplete="off"></div>
+      <div class="fld"><label for="ed-equip">Udstyr <span class="hint">adskil med komma</span></label><input class="inp" id="ed-equip" placeholder="Støbejernspande, blender" autocomplete="off"></div>
+      <div class="ckrow"><label><input type="checkbox" id="ed-freeze">Kan fryses</label><label><input type="checkbox" id="ed-ahead">Kan laves i forvejen</label></div>
+      <div class="g2">
+        <div class="fld"><label for="ed-keeps">Holdbarhed <span class="hint">valgfri</span></label><input class="inp" id="ed-keeps" placeholder="3 dage i køleskabet" autocomplete="off"></div>
+        <div class="fld"><label for="ed-serve">Server med <span class="hint">valgfri</span></label><input class="inp" id="ed-serve" placeholder="Ris og en grøn salat" autocomplete="off"></div>
+      </div>
     </div>
     <div class="sf"><button type="button" class="btn danger" id="ed-del" hidden><svg class="ico"><use href="#i-trash"/></svg>Slet</button><span class="spacer"></span><button type="button" class="btn" data-close>Annullér</button><button type="submit" class="btn pri"><svg class="ico"><use href="#i-check"/></svg>Gem opskrift</button></div>
   </form>
@@ -577,6 +627,113 @@ const DEFAULT_CATS = [
   { id: 'tilbehor', name: 'Tilbehør', m: 'carrot', c: 9 }
 ];
 
+
+/* ================= Tegnede retter ================= */
+/* Opskrifter uden eget foto får en tegnet tallerken med rettens vigtigste ingredienser, fundet i navnet og ingredienslisten.
+   Hver ingrediens er en lille tegning omkring (0,0), ca. 36 enheder bred. */
+const IC = {
+  tomat: `<circle r="15" fill="#e53b2c"/><circle cx="-5" cy="-5" r="4" fill="#ff8a7a" opacity=".7"/><path d="M0-15l4-5M0-15l-6-3M0-15l7-1" stroke="#3f8a2e" stroke-width="3" stroke-linecap="round"/>`,
+  citron: `<ellipse rx="17" ry="12" fill="#f6d33c"/><ellipse rx="11" ry="7" fill="#ffe98a"/><path d="M-17 0h-3M17 0h3" stroke="#f6d33c" stroke-width="4" stroke-linecap="round"/>`,
+  lime: `<circle r="14" fill="#6aa83a"/><circle r="10" fill="#bfe08a"/><path d="M0-10V10M-10 0H10M-7-7 7 7M7-7-7 7" stroke="#6aa83a" stroke-width="1.5"/>`,
+  kylling: `<path d="M-14 6c-6-10 0-22 12-22s16 12 10 20L0 14c-4 3-10 0-14-8z" fill="#c9823f"/><path d="M-6-8c3-3 8-3 10 0" stroke="#e8a967" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 10l10 8" stroke="#f3ead8" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="20" r="3.5" fill="#f3ead8"/><circle cx="18" cy="16" r="3.5" fill="#f3ead8"/>`,
+  kod: `<path d="M-18-4c0-10 12-14 22-12s16 10 12 18-14 14-24 10-10-8-10-16z" fill="#b8463a"/><path d="M-12-6c4-6 14-8 22-2" stroke="#f3e2d4" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-6 6l12-4" stroke="#8e2f27" stroke-width="2.5" stroke-linecap="round"/>`,
+  polse: `<rect x="-19" y="-7" width="38" height="14" rx="7" fill="#a8432e" transform="rotate(-20)"/><path d="M-10 0h3M0-3h3M8-6h3" stroke="#d9876c" stroke-width="2.5" stroke-linecap="round" transform="rotate(-20)"/>`,
+  bacon: `<path d="M-18-6c6-4 10 4 16 0s10-4 18 0v8c-8-4-12-4-18 0s-10-4-16 0z" fill="#c95a4a"/><path d="M-18-2c6-4 10 4 16 0s10-4 18 0" stroke="#f4d2c2" stroke-width="2.5" fill="none"/>`,
+  fisk: `<path d="M-18 0c8-12 24-12 30 0-6 12-22 12-30 0z" fill="#9bb4c6"/><path d="M12 0l8-8v16z" fill="#9bb4c6"/><circle cx="-10" cy="-2" r="2" fill="#2a2a2a"/><path d="M-2-6c2 4 2 8 0 12" stroke="#d5e3ec" stroke-width="2" fill="none"/>`,
+  laks: `<path d="M-18-10h30a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-30z" fill="#f08a62"/><path d="M-12-10l6 20M-2-10l6 20M8-10l6 20" stroke="#ffd1bd" stroke-width="2.5"/>`,
+  rejer: `<path d="M12-8A14 14 0 1 0 10 10l-4-4A8 8 0 1 1 6-4z" fill="#f2814a"/><path d="M-4-12v6M-10-8l4 4M-12 0h6" stroke="#ffc39e" stroke-width="2" stroke-linecap="round"/><path d="M10 10l6 6-8 0z" fill="#f2814a"/>`,
+  aeg: `<path d="M-16 2c-2-10 8-16 16-14s16 2 16 12-8 16-18 14-12-4-14-12z" fill="#fff"/><circle cx="1" cy="1" r="7.5" fill="#f6b21b"/><circle cx="-1" cy="-1" r="2.5" fill="#ffe08a"/>`,
+  pasta: `<path d="M-16-4c6-8 10 8 16 0s10 8 16 0M-16 4c6-8 10 8 16 0s10 8 16 0M-14 12c6-8 10 8 16 0s8 6 12 0M-12-12c6-6 10 6 16 0s8 6 10 0" stroke="#f1c75b" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+  ris: `<ellipse cy="4" rx="18" ry="12" fill="#fbf6ea"/><path d="M-10 0l3 1M-2-4l3 1M6 0l3 1M-6 8l3 1M4 8l3 1M10-4l3 1" stroke="#d8ccb0" stroke-width="2" stroke-linecap="round"/>`,
+  brod: `<path d="M-18 4c0-12 8-16 18-16s18 4 18 16c0 4-2 8-6 8h-24c-4 0-6-4-6-8z" fill="#d89a53"/><path d="M-8-6l-3 8M2-8l-3 8M12-6l-3 8" stroke="#a96a2c" stroke-width="2.5" stroke-linecap="round"/>`,
+  ost: `<path d="M-18 10L14-12l6 6v16z" fill="#f6cf4a"/><path d="M-18 10L14-12l6 6z" fill="#ffe27c"/><circle cx="2" cy="6" r="3" fill="#e0ae2a"/><circle cx="12" cy="8" r="2" fill="#e0ae2a"/>`,
+  bonner: `<g fill="#d9b48a"><ellipse cx="-8" cy="-6" rx="6" ry="4.5"/><ellipse cx="5" cy="-8" rx="6" ry="4.5"/><ellipse cx="-2" cy="4" rx="6" ry="4.5"/><ellipse cx="11" cy="3" rx="6" ry="4.5"/><ellipse cx="-12" cy="8" rx="6" ry="4.5"/></g><g fill="#efd3ae"><circle cx="-9" cy="-7" r="1.5"/><circle cx="4" cy="-9" r="1.5"/><circle cx="-3" cy="3" r="1.5"/><circle cx="10" cy="2" r="1.5"/></g>`,
+  sortbonne: `<g fill="#3b2f3a"><ellipse cx="-8" cy="-6" rx="6" ry="4.5"/><ellipse cx="5" cy="-8" rx="6" ry="4.5"/><ellipse cx="-2" cy="4" rx="6" ry="4.5"/><ellipse cx="11" cy="3" rx="6" ry="4.5"/><ellipse cx="-12" cy="8" rx="6" ry="4.5"/></g>`,
+  kartoffel: `<ellipse cx="-6" cy="-3" rx="12" ry="9" fill="#d8b06a"/><ellipse cx="8" cy="6" rx="11" ry="8" fill="#c99d55"/><circle cx="-9" cy="-5" r="1.5" fill="#9e7838"/><circle cx="10" cy="4" r="1.5" fill="#8c6a30"/>`,
+  sodkart: `<path d="M-18 4c-2-10 10-16 20-14s18 8 14 16-14 8-22 6-10-2-12-8z" fill="#c45a3c"/><ellipse cx="0" cy="2" rx="12" ry="6" fill="#f0913f"/>`,
+  gulerod: `<path d="M-16 14L10-8l6 6-22 22c-4 3-10-2-8-6z" fill="#f08a2c"/><path d="M-4 6l4 4M2 0l4 4" stroke="#c56516" stroke-width="2" stroke-linecap="round"/><path d="M12-10c0-6 2-10 8-12-1 6-3 9-6 12M14-6c5-2 9-1 12 2-5 2-9 1-12-2" fill="#6fb33f"/>`,
+  broccoli: `<path d="M-3 4h6l2 14h-10z" fill="#9cc26a"/><circle cx="-9" cy="-2" r="8" fill="#3f8a3a"/><circle cx="9" cy="-2" r="8" fill="#3f8a3a"/><circle cx="0" cy="-10" r="9" fill="#4c9c44"/><circle cx="0" cy="0" r="7" fill="#3f8a3a"/>`,
+  svampe: `<path d="M-16 0c0-10 8-16 16-16s16 6 16 16z" fill="#a97a55"/><rect x="-5" y="0" width="10" height="14" rx="4" fill="#efe3cf"/><circle cx="-6" cy="-7" r="2" fill="#d7b48f"/><circle cx="5" cy="-10" r="2" fill="#d7b48f"/>`,
+  hvidlog: `<path d="M0-16c2 4 6 6 10 10s6 14-2 18-14 4-18 0-6-12-2-18 10-6 12-10z" fill="#f6efe2"/><path d="M0-6v18M-6-2c-2 6 0 12 2 14M6-2c2 6 0 12-2 14" stroke="#ddd0bb" stroke-width="1.8" fill="none"/>`,
+  log: `<path d="M0-16c4 4 14 8 14 18s-6 14-14 14-14-4-14-14 10-14 14-18z" fill="#a8517c"/><path d="M-6 0c0 8 2 12 6 14M6 0c0 8-2 12-6 14" stroke="#cd8bb0" stroke-width="2" fill="none"/>`,
+  chili: `<path d="M-16 10c10 0 22-6 26-20l4 2c-2 16-14 26-30 24z" fill="#d6332a"/><path d="M12-12c0-4 2-6 6-6" stroke="#3f8a2e" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  avocado: `<path d="M0-18c8 0 10 10 14 18s-4 18-14 18-18-8-14-18S-8-18 0-18z" fill="#3d6b2a"/><path d="M0-14c6 0 8 8 11 15s-3 14-11 14-14-7-11-14S-6-14 0-14z" fill="#c9df82"/><circle cy="5" r="6.5" fill="#8a5a33"/>`,
+  majs: `<path d="M-6-18h12c4 10 4 26 0 36h-12c-4-10-4-26 0-36z" fill="#f4c542" transform="rotate(30)"/><path d="M-4-12h8M-5-6h10M-5 0h10M-5 6h10M-4 12h8" stroke="#e0a820" stroke-width="1.6" transform="rotate(30)"/><path d="M-10 14c-6-6-4-14 0-18 0 8 4 12 10 16z" fill="#7fb04a" transform="rotate(30)"/>`,
+  urter: `<path d="M0 16V-6" stroke="#3f7a2e" stroke-width="2.5" stroke-linecap="round"/><g fill="#5aa344"><ellipse cx="-7" cy="-8" rx="7" ry="4" transform="rotate(-35 -7 -8)"/><ellipse cx="7" cy="-8" rx="7" ry="4" transform="rotate(35 7 -8)"/><ellipse cx="0" cy="-14" rx="4" ry="7"/><ellipse cx="-7" cy="4" rx="7" ry="4" transform="rotate(-25 -7 4)"/><ellipse cx="7" cy="4" rx="7" ry="4" transform="rotate(25 7 4)"/></g>`,
+  blad: `<path d="M-16 14C-18-6-2-18 18-18c0 18-12 34-34 32z" fill="#5f9e3e"/><path d="M-14 12C-4 2 4-6 14-14" stroke="#a6d07a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+  rodbede: `<circle cy="2" r="13" fill="#8e1f4a"/><path d="M0-11c-2-6-8-8-10-6M0-11c2-6 8-8 10-6" stroke="#6fb33f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0 15l0 4" stroke="#8e1f4a" stroke-width="2"/>`,
+  peber: `<path d="M-12-8c-4 6-4 18 2 22 4 3 8 1 10-1 2 2 6 4 10 1 6-4 6-16 2-22-4-4-8-2-12-2s-8-2-12 2z" fill="#e4462f"/><path d="M0-10v-6l4-2" stroke="#3f8a2e" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  aubergine: `<path d="M-16 12c-4-8 4-14 10-18s10-10 16-8 4 12-2 18-18 14-24 8z" fill="#5b2e66"/><path d="M8-14l6-4M6-12c2 2 6 2 8 0" stroke="#6fb33f" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  squash: `<rect x="-20" y="-6" width="40" height="12" rx="6" fill="#4d8a3a" transform="rotate(-25)"/><path d="M-14 0h28" stroke="#86bf62" stroke-width="2" transform="rotate(-25)"/>`,
+  aerter: `<path d="M-18 6c8-14 28-18 36-10-6 12-26 18-36 10z" fill="#5fa34a"/><g fill="#9bd06a"><circle cx="-8" cy="2" r="4"/><circle cx="0" cy="-1" r="4"/><circle cx="8" cy="-4" r="4"/></g>`,
+  nodder: `<g fill="#c89a62"><ellipse cx="-8" cy="-4" rx="5" ry="8" transform="rotate(-20 -8 -4)"/><ellipse cx="6" cy="-6" rx="5" ry="8" transform="rotate(25 6 -6)"/><ellipse cx="0" cy="8" rx="5" ry="8" transform="rotate(80 0 8)"/></g><g stroke="#a67a45" stroke-width="1.5"><path d="M-9-9l2 9M5-11l-2 9"/></g>`,
+  chokolade: `<rect x="-16" y="-12" width="32" height="24" rx="3" fill="#5b3420"/><path d="M-16-4h32M-16 4h32M-5-12v24M6-12v24" stroke="#47281a" stroke-width="2"/>`,
+  baer: `<path d="M0 16C-14 8-14-8-6-10c3-1 5 0 6 2 1-2 3-3 6-2 8 2 8 18-6 26z" fill="#e0304a"/><g fill="#ffd27a"><circle cx="-4" cy="-2" r="1"/><circle cx="4" cy="0" r="1"/><circle cx="0" cy="6" r="1"/><circle cx="-5" cy="6" r="1"/></g><path d="M-6-10l6 2 6-2-6-4z" fill="#3f8a2e"/>`,
+  blabaer: `<g fill="#3d4f9a"><circle cx="-7" cy="-4" r="7"/><circle cx="7" cy="-5" r="7"/><circle cx="0" cy="7" r="7"/></g><g fill="#7f90d0"><circle cx="-7" cy="-6" r="1.5"/><circle cx="7" cy="-7" r="1.5"/><circle cx="0" cy="5" r="1.5"/></g>`,
+  aeble: `<path d="M0-8c-10-8-20 0-18 10s8 14 12 14c2 0 4-2 6-2s4 2 6 2c4 0 10-4 12-14S10-16 0-8z" fill="#d23a3a"/><path d="M0-8c0-4 2-8 4-10M2-12c4-4 8-4 10-2-4 2-6 2-10 2z" stroke="#5a3a1a" stroke-width="2" fill="#6fb33f"/>`,
+  tofu: `<path d="M-14-6l10-6 16 4v14l-10 8-16-4z" fill="#f7f1e1"/><path d="M-14-6l16 4 10-6M2-2v16" stroke="#e2d7bd" stroke-width="1.8" fill="none"/>`,
+  kokos: `<circle r="15" fill="#6b4226"/><circle r="11" fill="#fbf7ef"/><circle r="6" fill="#f1eadb"/>`,
+  ananas: `<ellipse cy="5" rx="11" ry="13" fill="#f2b632"/><path d="M-8-2l16 12M8-2L-8 10M-10 6l20 0" stroke="#c98a14" stroke-width="1.6"/><path d="M0-8l-6-10 6 4 0-8 4 8 6-4-4 10z" fill="#4c9c44"/>`,
+  mango: `<path d="M-14 4c-4-14 8-22 18-18s14 14 8 22-22 10-26-4z" fill="#f6a530"/><path d="M-6-6c4-4 10-4 14 0" stroke="#ffd17a" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  appelsin: `<circle r="15" fill="#f39a24"/><circle cx="-5" cy="-5" r="3" fill="#ffc777"/><path d="M0-15l3-4" stroke="#3f8a2e" stroke-width="3" stroke-linecap="round"/>`,
+  honning: `<path d="M0-16C6-6 12 0 12 6a12 12 0 0 1-24 0c0-6 6-12 12-22z" fill="#f0a91e"/><ellipse cx="-4" cy="4" rx="3" ry="5" fill="#ffd36e"/>`,
+  kal: `<circle r="16" fill="#8fbf6a"/><path d="M0-16C-6-6-6 6 0 16M0-16C6-6 6 6 0 16M-16 0h32" stroke="#c5e2a6" stroke-width="2" fill="none"/>`,
+  blomkal: `<g fill="#f4ecd6"><circle cx="-8" cy="-2" r="8"/><circle cx="8" cy="-2" r="8"/><circle cx="0" cy="-9" r="8"/><circle cx="0" cy="4" r="8"/></g><path d="M-14 10c4 6 24 6 28 0" stroke="#6fa84a" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  asparges: `<g stroke="#6aa83a" stroke-width="5" stroke-linecap="round"><path d="M-10 16l6-30M0 16v-32M10 16l-6-30"/></g><g fill="#4d8a2e"><path d="M-4-14l-2-6 4 2zM0-16l0-6 3 4zM4-14l2-6-4 2z"/></g>`,
+  is: `<path d="M-8 2l8 18 8-18z" fill="#d9a35a"/><circle cy="-4" r="10" fill="#f6c6d4"/><circle cx="-6" cy="-10" r="6" fill="#fde4ea"/>`,
+  dej: `<path d="M-18 6c0-12 8-18 18-18s18 6 18 18c0 6-8 8-18 8s-18-2-18-8z" fill="#f2dfb8"/><path d="M-10 0c4-4 8-4 12 0" stroke="#fff6e2" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  kimchi: `<path d="M-16 8c4-14 12-20 20-18s14 10 10 20-26 10-30-2z" fill="#e2603a"/><path d="M-8 2c6-4 12-4 18 0M-6 8c6-2 10-2 14 0" stroke="#f7b38a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+  sesam: `<g fill="#f4e3b8"><ellipse cx="-8" cy="-4" rx="2.2" ry="3.5" transform="rotate(30 -8 -4)"/><ellipse cx="2" cy="-8" rx="2.2" ry="3.5"/><ellipse cx="8" cy="2" rx="2.2" ry="3.5" transform="rotate(-30 8 2)"/><ellipse cx="-4" cy="6" rx="2.2" ry="3.5" transform="rotate(60 -4 6)"/><ellipse cx="4" cy="10" rx="2.2" ry="3.5"/></g>`
+};
+/* Rækkefølgen betyder noget: mere præcise ord står før mere generelle. */
+const ICW = [
+  ['laks', /laks/], ['rejer', /rejer|reje(?![a-zæøå])|kammusling|muslinger/], ['fisk', /fisk(?!esauce)|torsk|kuller|helleflynder|sværdfisk|snapper|ørred|tun(?![a-zæøå])|sild|mahi/],
+  ['bacon', /bacon|pancetta|guanciale/], ['polse', /pølse|chorizo|salami|kielbasa|pepperoni|mortadella|medister|bratwurst/], ['kylling', /kylling|kalkun|and(?:e)?bryst|høns/],
+  ['kod', /okse|bøf|steak|hakket|svin|lam(?:me)?|kalv|kød|ribs|mørbrad|koteletter|nakke|frikadelle/],
+  ['aeg', /(?<![a-zæøå])æg(?![a-zæøå])|æggeblomme|frittata|omelet|shakshuka/], ['tofu', /tofu|tempeh/],
+  ['pasta', /pasta|spaghetti|nudler|penne|rigatoni|orzo|orecchiette|fusilli|linguine|fettuccine|tagliatelle|lasagne|makaroni|udon|soba|ramen|capellini|farfalle|bucatini|ziti|gemelli|tortellini|mac and cheese|gnocchi|casarecce|campanelle/],
+  ['ris', /(?<![a-zæøå])ris(?![a-zæøå])|risotto|quinoa|couscous|bulgur|farro|perlebyg|byg(?![a-zæøå])|polenta|grød|havregryn|paella/],
+  ['dej', /pizza|dej(?![a-zæøå])|pandekage|vaffel|tærte|pie(?![a-zæøå])/], ['brod', /brød|tortilla|pita|baguette|toast|sandwich|burger|tostada|tacos?(?![a-zæøå])|quesadilla|ciabatta|boller|croutoner|rasp(?![a-zæøå])/],
+  ['chokolade', /chokolade|kakao|brownie/], ['is', /(?<![a-zæøå])is(?![a-zæøå])|gelato|sorbet/],
+  ['sortbonne', /sorte bønner/], ['bonner', /bønner|kikærter|linser|hummus/], ['aerter', /ærter|edamame/],
+  ['sodkart', /søde kartofler|sød kartoffel/], ['kartoffel', /kartof/], ['gulerod', /gulerod|gulerødder|pastinak/], ['rodbede', /rødbede/],
+  ['broccoli', /broccoli/], ['blomkal', /blomkål/], ['asparges', /asparges/], ['kal', /rosenkål|hvidkål|rødkål|spidskål|savojkål|kinakål|(?<![a-zæøå])kål(?![a-zæøå])|pak choi/],
+  ['svampe', /svamp|champignon|shiitake|østershat|karl johan|maitake/], ['aubergine', /aubergine/], ['squash', /squash|courgette|zucchini|græskar|butternut/],
+  ['majs', /majs(?!stivelse|mel)/], ['avocado', /avocado|guacamole/], ['peber', /peberfrugt|peppadew|kirsebærpeber|poblano/],
+  ['tomat', /tomat(?!illo)/], ['kimchi', /kimchi/],
+  ['ost', /(?<!fr)ost(?:e|en)?(?![a-zæøå])|parmesan|mozzarella|feta|cheddar|ricotta|pecorino|gruyère|halloumi|burrata|mascarpone|gorgonzola|taleggio|brie|gouda|manchego|provolone|cotija/],
+  ['blad', /spinat|grønkål|sortkål|salat|rucola|bladbede|escarole|radicchio|brøndkarse|collard|frisée|cikorie/],
+  ['ananas', /ananas/], ['mango', /mango/], ['appelsin', /appelsin|grapefrugt|clementin/], ['aeble', /æble|pære/], ['blabaer', /blåbær|brombær/], ['baer', /jordbær|hindbær|kirsebær|bær(?![a-zæøå])/],
+  ['kokos', /kokos/], ['nodder', /nød|mandler|mandel|peanut|cashew|pistacie|pekan|pinjekerner/], ['honning', /honning|sirup|karamel/],
+  ['citron', /citron/], ['lime', /lime/], ['chili', /chili|jalapeño|habanero|serrano|chipotle|sriracha|harissa|gochujang|sambal/],
+  ['urter', /basilikum|persille|koriander(?!frø)|mynte|dild|purløg|krydderurter|estragon|timian|rosmarin|salvie|oregano/],
+  ['sesam', /sesam|tahin/], ['log', /løg(?!pulver)/], ['hvidlog', /hvidløg/]
+];
+const ICLOW = new Set(['log', 'hvidlog', 'urter', 'chili', 'citron', 'lime', 'sesam', 'honning']);
+const hashStr = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+function dishIcons(r) {
+  const title = String(r.title || '').toLowerCase(), main = (r.main || []).join(' ').toLowerCase(), ings = ingLines(r).filter(l => !isHead(l)).join(' \n ').toLowerCase();
+  const found = [];
+  for (const [k, re] of ICW) {
+    let sc = -1;
+    if (re.test(title)) sc = 0; else if (main && re.test(main)) sc = 1; else { const m = ings.match(re); if (m) sc = 2 + m.index / (ings.length + 1); }
+    if (sc >= 0) found.push([k, sc + (ICLOW.has(k) ? 3 : 0)]);
+  }
+  found.sort((a, b) => a[1] - b[1]);
+  return found.slice(0, 4).map(x => x[0]);
+}
+const PLACES = { 1: [[0, 0, 1.55]], 2: [[-15, 2, 1.15], [16, -3, 1.1]], 3: [[-15, -9, 1.0], [15, -8, .95], [0, 15, 1.0]], 4: [[-15, -12, .9], [14, -13, .88], [-14, 13, .88], [15, 12, .9]] };
+function dishSVG(r) {
+  const ic = dishIcons(r), h = hashStr(r.id || r.title || ''), rot = (h % 360), soup = r.cat === 'suppe', sweet = r.cat === 'dessert' || r.cat === 'bag';
+  const pl = PLACES[ic.length] || [];
+  const plate = soup
+    ? `<circle cx="60" cy="62" r="48" fill="rgba(0,0,0,.16)"/><circle cx="60" cy="58" r="47" fill="#fffaf2"/><circle cx="60" cy="58" r="37" fill="${['#e9a23b', '#d9643a', '#8bb35a', '#f2d48a'][h % 4]}"/><circle cx="60" cy="58" r="37" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="3"/>`
+    : `<circle cx="60" cy="62" r="50" fill="rgba(0,0,0,.16)"/><circle cx="60" cy="58" r="50" fill="#fffaf2"/><circle cx="60" cy="58" r="38" fill="${sweet ? '#fbeff0' : '#f6efe3'}"/><circle cx="60" cy="58" r="44" fill="none" stroke="rgba(0,0,0,.05)" stroke-width="1.5"/>`;
+  const items = ic.map((k, i) => { const [x, y, s] = pl[i]; const a = rot * Math.PI / 180, cx = 60 + x * Math.cos(a) - y * Math.sin(a), cy = 58 + x * Math.sin(a) + y * Math.cos(a); return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${s}) rotate(${(h >> (i * 3)) % 50 - 25})">${IC[k]}</g>`; }).join('');
+  const dots = ic.length ? [0, 1, 2, 3, 4].map(i => { const a = ((h >> (i * 4)) % 360) * Math.PI / 180, d = 22 + ((h >> i) % 12); return `<circle cx="${(60 + Math.cos(a) * d).toFixed(1)}" cy="${(58 + Math.sin(a) * d).toFixed(1)}" r="1.6" fill="${soup ? '#fff' : '#6fa84a'}" opacity=".8"/>`; }).join('') : '';
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${plate}${dots}${items || `<g transform="translate(60 58) scale(.55) translate(-60 -60)">${MOTIFS[catOf(r.cat).m] || MOTIFS.pot}</g>`}</svg>`;
+}
+
 /* ================= Eksempelopskrifter ================= */
 const T0 = Date.UTC(2026, 0, 1);
 const SAMPLES = [
@@ -615,14 +772,58 @@ const blank = () => ({ v: 1, recipes: SAMPLES.map(r => ({ ...r })), del: {}, cat
 let S = LS.get('data', null);
 if (!S || !Array.isArray(S.recipes)) S = blank();
 S.del = S.del || {}; S.cats = S.cats && S.cats.list ? S.cats : { t: 0, list: DEFAULT_CATS.map(c => ({ ...c })) }; S.shop = S.shop || { t: 0, items: [] }; S.plan = S.plan || { t: 0, days: {} };
-const ui = { q: '', cat: '', tag: '', quick: '', sort: LS.get('sort', 'new'), week: 0, scale: {}, checks: {}, stepsDone: {} };
+const ui = { q: '', cat: '', tag: '', quick: '', book: '', diet: '', limit: 48, sel: null, sort: LS.get('sort', 'new'), week: 0, scale: {}, checks: {}, stepsDone: {} };
 let pushTimer = 0;
-function persist() { if (!LS.set('data', S)) toast('Browseren har ikke mere plads. Slå synkronisering til, så opskrifterne også er gemt på Google Drive.'); }
+
+/* ================= Bøgerne ================= */
+/* Opskrifterne fra bøgerne ligger i library.json: navn, kapitel, side, mængde, tider og ingredienser (omregnet til danske mål).
+   Fremgangsmåden står i bøgerne og er ikke skrevet af. En bogopskrift gemmes kun i kontoen, når den er ændret (favorit, noter, bedømmelse ...),
+   og en slettet bogopskrift huskes i S.del, så den ikke kommer tilbage. */
+const BOOKS = {
+  jamie: { name: '5 Ingredients – Quick & Easy Food', by: 'Jamie Oliver' },
+  babish: { name: 'Basics with Babish', by: 'Andrew Rea' },
+  slagle: { name: 'I Dream of Dinner (so You Don’t Have To)', by: 'Ali Slagle' },
+  milk: { name: 'Milk Street Simple', by: 'Christopher Kimball' },
+  ewd: { name: 'Easy Weeknight Dinners', by: 'Emily Weinstein' },
+  hbh: { name: 'Half Baked Harvest Super Simple', by: 'Tieghan Gerard' },
+  pepin: { name: 'Quick & Simple', by: 'Jacques Pépin' },
+  foodlab: { name: 'The Food Lab', by: 'J. Kenji López-Alt' },
+  simply: { name: 'Simply Jamie', by: 'Jamie Oliver' },
+  bittman: { name: 'How to Cook Everything The Basics', by: 'Mark Bittman' },
+  hornby: { name: 'Fresh & Easy', by: 'Jane Hornby' },
+  clark: { name: 'Dinner: Changing the Game', by: 'Melissa Clark' },
+  baz: { name: 'Cook This Book', by: 'Molly Baz' },
+  rtonight: { name: 'RecipeTin Eats: Tonight', by: 'Nagi Maehashi' },
+  rtdinner: { name: 'RecipeTin Eats: Dinner', by: 'Nagi Maehashi' },
+  otto: { name: 'Simple', by: 'Yotam Ottolenghi' },
+  rtin: { name: 'The Roasting Tin', by: 'Rukmini Iyer' },
+  rtworld: { name: 'The Roasting Tin Around the World', by: 'Rukmini Iyer' },
+  sfah: { name: 'Salt, Fat, Acid, Heat', by: 'Samin Nosrat' }
+};
+const bookLabel = (r) => { const b = BOOKS[r.book]; return b ? `${b.by}: ${b.name}${r.page ? ', s. ' + r.page : ''}` : ''; };
+let LIB = [], libState = 'load';
+const LIBM = new Map();
+const isLib = id => String(id).startsWith('lib-');
+const stored = r => !r.lib || (r.updated || 0) > 0;
+function libRecipe(x, i) {
+  const tt = +x.tt || 0, a = +x.a || 0;
+  return { id: x.id, lib: true, book: x.b, page: x.p || '', chapter: x.ch || '', title: x.t, desc: '', cat: x.c || 'aften', tags: [], servings: x.s || 4, yield: x.y || '',
+    prep: a && tt ? a : 0, cook: a && tt ? Math.max(0, tt - a) : tt, diff: 0, rating: 0, fav: false, cooked: [], img: '', ings: (x.i || []).join('\n'), steps: '', notes: '', src: '',
+    diet: x.d || [], dietGuess: x.ds === 'gæt', main: x.m || [], created: Date.UTC(2025, 0, 1) + i, updated: 0,
+    photo: x.f === 1 ? 'photos/' + x.id + '.webp' : '', photoBy: x.fb || '', photoLic: x.fl || '', photoUrl: x.fu || '' };
+}
+/* Lægger de bogopskrifter ind, som ikke er slettet og ikke allerede findes i en ændret udgave. */
+function injectLib() {
+  if (!LIB.length) return; const have = new Set(S.recipes.map(r => r.id));
+  for (const r of LIB) if (!have.has(r.id) && !S.del[r.id]) { const c = { ...r, tags: [], cooked: [], diet: [...r.diet], main: [...r.main] }; delete c.photo; delete c.photoBy; delete c.photoLic; delete c.photoUrl; S.recipes.push(c); }
+}
+const packLocal = () => ({ ...S, recipes: S.recipes.filter(stored) });
+function persist() { if (!LS.set('data', packLocal())) toast('Browseren har ikke mere plads. Log ind, så opskrifterne gemmes i din konto.'); }
 /* Kald efter hver ændring: gemmer lokalt, tegner siden og sender til Google Drive lidt efter. */
 function commit(part) {
   const now = Date.now();
   if (part === 'cats' || part === 'shop' || part === 'plan') S[part].t = now;
-  persist(); badge(); clearTimeout(pushTimer); pushTimer = setTimeout(() => sync.now(), 1200);
+  persist(); badge(); acct.queue(); clearTimeout(pushTimer); pushTimer = setTimeout(() => sync.now(), 1200);
 }
 const byId = id => S.recipes.find(r => r.id === id);
 const catOf = id => S.cats.list.find(c => c.id === id) || { id: '', name: 'Uden kategori', m: 'pot', c: 11 };
@@ -653,12 +854,15 @@ function shrink(file, max = 1280, q = .8) {
     im.src = url;
   });
 }
-const artHTML = (r, cls = 'art') => { const c = catOf(r.cat); return `<div class="${cls}">${motif(c.m)}</div>`; };
-const thumb = r => { const c = catOf(r.cat); return `<span class="th" style="--c:${colOf(c)}">${r.img ? `<img data-img="${esc(r.img)}" alt="">` : motif(c.m)}</span>`; };
+const artHTML = (r, cls = 'art') => `<div class="${cls} dish">${dishSVG(r)}</div>`;
+/* Bogopskrifter kan have et foto med fri licens fra Wikimedia Commons eller Pixabay (photos/<id>.webp). Brugerens eget foto går forud. */
+const photoOf = r => { if (r.img) return ''; const l = r.lib ? LIBM.get(r.id) : null; return (l && l.photo) || r.photo || ''; };
+const photoImg = r => `<img src="${esc(photoOf(r))}" alt="" loading="lazy" class="ld">`;
+const thumb = r => { const c = catOf(r.cat); return `<span class="th" style="--c:${colOf(c)}">${r.img ? `<img data-img="${esc(r.img)}" alt="">` : photoOf(r) ? photoImg(r) : dishSVG(r)}</span>`; };
 
 /* ================= Ingredienser: tal, enheder og skalering ================= */
 const UFR = { '½': .5, '¼': .25, '¾': .75, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': .125, '⅕': .2 };
-const UNITS = { kg: 'kg', kilo: 'kg', g: 'g', gr: 'g', gram: 'g', mg: 'mg', l: 'l', liter: 'l', dl: 'dl', cl: 'cl', ml: 'ml', spsk: 'spsk', 'spiseske': 'spsk', 'spiseskefulde': 'spsk', tsk: 'tsk', teske: 'tsk', 'teskefulde': 'tsk', knsp: 'knsp', 'knivspids': 'knsp', stk: 'stk', fed: 'fed', 'dåse': 'dåse', 'dåser': 'dåse', ds: 'dåse', pk: 'pk', pakke: 'pk', pakker: 'pk', bundt: 'bundt', bdt: 'bundt', 'håndfuld': 'håndfuld', 'håndfulde': 'håndfuld', skive: 'skiver', skiver: 'skiver', kop: 'kop', kopper: 'kop', nip: 'nip', stang: 'stang', 'stænger': 'stang', glas: 'glas', pose: 'pose', poser: 'pose', 'bæger': 'bæger', 'bægre': 'bæger', blade: 'blade', kviste: 'kviste', kvist: 'kviste' };
+const UNITS = { kg: 'kg', kilo: 'kg', g: 'g', gr: 'g', gram: 'g', mg: 'mg', l: 'l', liter: 'l', dl: 'dl', cl: 'cl', ml: 'ml', spsk: 'spsk', 'spiseske': 'spsk', 'spiseskefulde': 'spsk', tsk: 'tsk', teske: 'tsk', 'teskefulde': 'tsk', knsp: 'knsp', 'knivspids': 'knsp', stk: 'stk', fed: 'fed', 'dåse': 'dåse', 'dåser': 'dåse', ds: 'dåse', pk: 'pk', pakke: 'pk', pakker: 'pk', bundt: 'bundt', bdt: 'bundt', 'håndfuld': 'håndfuld', 'håndfulde': 'håndfuld', skive: 'skiver', skiver: 'skiver', kop: 'kop', kopper: 'kop', nip: 'nip', stang: 'stang', 'stænger': 'stang', glas: 'glas', pose: 'pose', poser: 'pose', 'bæger': 'bæger', 'bægre': 'bæger', blade: 'blade', kviste: 'kviste', kvist: 'kviste', stilk: 'stilke', stilke: 'stilke', kolbe: 'kolber', kolber: 'kolber', hoved: 'hoved', hoveder: 'hoved', bakke: 'bakke', bakker: 'bakke', knivspids: 'knsp', 'pakke': 'pk' };
 const numTok = '(?:\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:[.,]\\d+)?(?:\\s*[½¼¾⅓⅔⅛⅕])?|[½¼¾⅓⅔⅛⅕])';
 const QRE = new RegExp(`^\\s*(${numTok})(?:\\s*(?:-|–|til)\\s*(${numTok}))?\\s*(.*)$`);
 function toNum(s) {
@@ -695,6 +899,22 @@ const stepLines = r => String(r.steps || '').split('\n').map(s => s.replace(/^\s
 const isHead = l => /^#/.test(l) || (/:$/.test(l) && l.length < 40 && !/\d/.test(l));
 const headText = l => l.replace(/^#+\s*/, '').replace(/:$/, '');
 
+/* Mulige allergener, fundet ud fra ingredienslisten. Det er et skøn, ikke en garanti. */
+const ALLERG = [
+  ['Gluten', /hvedemel|(?<![a-zæøå])mel(?![a-zæøå])|brød|(?<!karry|tomat|chili|krydder|miso)pasta|spaghetti|nudler|bulgur|couscous|byg(?![a-zæøå])|panko|rasp(?![a-zæøå])|(?<!majs)tortilla(?!chips)|pita|baguette|farro|soba|udon|ramen|lasagne|penne|orzo|gnocchi|tortellini|fettuccine|linguine|rigatoni|farfalle|orecchiette|kiks|(?<![a-zæøå])øl(?![a-zæøå])|seitan|croutoner|pizzadej|butterdej|filodej/],
+  ['Mælk', /(?<!kokos|mandel|havre|soja|ris)mælk|fløde|(?<!nødde|peanut|jordnødde)smør|(?<!fr)ost(e|en)?(?![a-zæøå])|parmesan|mozzarella|feta|ricotta|yoghurt|skyr|creme fraiche|cremefraiche|crème fraîche|mascarpone|cheddar|pecorino|gruyère|burrata|halloumi|ghee|parmigiano|gorgonzola|taleggio|provolone|manchego|gouda|brie|camembert|crema|cotija|kærnemælk/],
+  ['Æg', /(?<![a-zæøå])æg(?![a-zæøå])|æggeblomme|æggehvide|mayonnaise|mayo(?![a-zæøå])|aioli/],
+  ['Nødder', /valnød|hasselnød|mandel|mandler|pistacie|cashew|pekan|pinjekerne|macadamia|paranød/],
+  ['Jordnødder', /peanut|jordnød/],
+  ['Fisk', /fisk|laks|torsk|(?<![a-zæøå])tun(?![a-zæøå])|ansjos|sild|ørred|kuller|helleflynder|sværdfisk|snapper|mahi|havbars|rødspætte/],
+  ['Skaldyr', /rejer|kammusling|muslinger|krabbe|hummer|blæksprutte/],
+  ['Soja', /soja|tofu|tempeh|miso|edamame|hoisin|teriyaki/],
+  ['Sesam', /sesam|tahin/],
+  ['Selleri', /selleri/],
+  ['Sennep', /sennep/]
+];
+const allergensOf = r => { const t = ingLines(r).filter(l => !isHead(l)).join('\n').toLowerCase(); return ALLERG.filter(([, re]) => re.test(t)).map(([n]) => n); };
+
 /* Tider i et trin: "20 min", "1 time", "10-12 minutter", "30 sek" bliver til knapper. */
 const TRE = /(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|til)\s*(\d+(?:[.,]\d+)?))?\s*(minutter|minut|min\.?|timer|time|t\.|sekunder|sek\.?)(?![a-zæøå])/gi;
 function stepHTML(text, title) {
@@ -711,10 +931,10 @@ function stepHTML(text, title) {
 const AISLES = [
   { id: 'frost', name: 'Frost', c: 7, k: ['frost', 'frosne', 'frossen', '=is', '=ærter'] },
   { id: 'krydderi', name: 'Krydderier', c: 6, k: ['=peber', '=salt', 'salt og peber', 'karry', 'paprika', 'spidskommen', 'kanel', 'muskat', 'oregano', 'tørret', 'laurbær', 'kardemomme', 'chiliflager', 'chilipulver', 'garam', 'gurkemeje', 'nelliker', 'stjerneanis', 'vanilje', 'allehånde', 'sovsekulør', 'bouillonterning'] },
-  { id: 'kolonial', name: 'Kolonial', c: 1, k: ['mel', 'hvedemel', 'sukker', 'farin', 'flormelis', '=ris', 'pasta', 'spaghetti', 'penne', 'lasagneplader', 'nudler', 'bouillon', 'fond', 'olie', 'olivenolie', 'eddike', 'dåse', 'flåede', 'hakkede tomater', 'tomatpuré', 'passata', 'kokosmælk', 'linser', 'bønner', 'kikærter', 'havregryn', 'gær', 'bagepulver', 'natron', 'honning', 'sirup', 'sennep', 'ketchup', 'soja', 'mayonnaise', 'mayo', 'nødder', 'mandler', 'valnødder', 'hasselnødder', 'cashew', 'chokolade', 'kakao', 'rosiner', 'tranebær', 'majsstivelse', 'kartoffelmel', 'chiafrø', 'sesam', 'syltetøj', 'marmelade', 'kapers', 'oliven', 'pesto', 'couscous', 'bulgur', 'quinoa', 'tortillachips', 'rasp', 'kaffe', '=te', 'peanutbutter', 'jordnøddesmør', 'tahin', 'sriracha', 'fiskesauce', 'kokos'] },
-  { id: 'mejeri', name: 'Mejeri og æg', c: 4, k: ['mælk', 'fløde', 'piskefløde', 'madlavningsfløde', 'smør', 'ost', 'parmesan', 'mozzarella', 'cheddar', 'yoghurt', 'skyr', 'creme fraiche', 'cremefraiche', '=æg', 'æggeblommer', 'æggehvider', 'kvark', 'feta', 'mascarpone', 'ricotta', 'hytteost', 'flødeost', 'smøreost', 'kærnemælk', 'halloumi'] },
-  { id: 'kod', name: 'Kød og fisk', c: 0, k: ['kød', 'hakket', 'svin', 'okse', 'kalv', 'kylling', 'kalkun', 'bacon', 'pølse', 'pølser', 'skinke', 'laks', 'torsk', 'rejer', 'fisk', 'tun', '=lam', 'lammekød', 'medister', 'flæsk', 'mørbrad', 'culotte', 'entrecote', 'fars', '=and', 'spegepølse', 'serrano', 'chorizo', 'rullepølse', 'leverpostej', 'muslinger', 'sild'] },
-  { id: 'gront', name: 'Frugt og grønt', c: 2, k: ['løg', 'rødløg', 'forårsløg', 'skalotteløg', 'hvidløg', 'gulerod', 'gulerødder', 'kartof', 'tomat', 'cherrytomat', 'agurk', 'salat', 'peberfrugt', 'squash', 'aubergine', 'porre', 'selleri', 'citron', 'lime', 'æble', 'banan', 'bær', 'jordbær', 'hindbær', 'blåbær', 'persille', 'basilikum', 'koriander', 'dild', 'purløg', 'mynte', 'spinat', 'kål', 'grønkål', 'hvidkål', 'rødkål', 'spidskål', 'broccoli', 'blomkål', 'champignon', 'svampe', 'ingefær', 'chili', 'avocado', 'appelsin', 'pære', 'rødbede', 'majs', 'pastinak', 'ruccola', 'rucola', 'frisk', 'timian', 'rosmarin', 'salvie', 'citrongræs', 'bladselleri', 'fennikel', 'asparges', 'sukkerærter', 'bønnespirer', 'mango', 'ananas', 'vindruer', 'melon', 'kiwi', 'græskar', 'radiser', 'knoldselleri', 'jordskokker'] },
+  { id: 'kolonial', name: 'Kolonial', c: 1, k: ['mel', 'hvedemel', 'sukker', 'farin', 'flormelis', '=ris', 'pasta', 'spaghetti', 'penne', 'lasagneplader', 'nudler', 'bouillon', 'fond', 'olie', 'olivenolie', 'eddike', 'dåse', 'flåede', 'hakkede tomater', 'tomatpuré', 'passata', 'kokosmælk', 'linser', 'bønner', 'kikærter', 'havregryn', 'gær', 'bagepulver', 'natron', 'honning', 'sirup', 'sennep', 'ketchup', 'soja', 'mayonnaise', 'mayo', 'nødder', 'mandler', 'valnødder', 'hasselnødder', 'cashew', 'chokolade', 'kakao', 'rosiner', 'tranebær', 'majsstivelse', 'kartoffelmel', 'chiafrø', 'sesam', 'syltetøj', 'marmelade', 'kapers', 'oliven', 'pesto', 'couscous', 'bulgur', 'quinoa', 'tortillachips', 'rasp', 'kaffe', '=te', 'peanutbutter', 'jordnøddesmør', 'tahin', 'sriracha', 'fiskesauce', 'kokos', 'miso', 'gochujang', 'harissa', 'peanuts', 'pinjekerner', 'pistacie', 'pekan', 'østerssauce', 'hoisin', 'sambal', 'chipotle', 'farro', 'perlebyg', 'panko', 'ahornsirup', 'kimchi', 'tofu', 'tempeh', 'mirin', 'tortillas', 'polenta', 'majsmel', 'risnudler', 'orzo', 'udon', 'soba', 'ramen', 'chili crisp', 'worcestershiresauce', 'tomatillo', 'hominy', 'dadler', 'abrikoser'] },
+  { id: 'mejeri', name: 'Mejeri og æg', c: 4, k: ['mælk', 'fløde', 'piskefløde', 'madlavningsfløde', 'smør', 'ost', 'parmesan', 'mozzarella', 'cheddar', 'yoghurt', 'skyr', 'creme fraiche', 'cremefraiche', '=æg', 'æggeblommer', 'æggehvider', 'kvark', 'feta', 'mascarpone', 'ricotta', 'hytteost', 'flødeost', 'smøreost', 'kærnemælk', 'halloumi', 'pecorino', 'gruyère', 'burrata', 'gedeost', 'manchego', 'taleggio', 'provolone', 'ghee', 'gorgonzola', 'gouda', 'brie', 'camembert', 'cotija', 'crema'] },
+  { id: 'kod', name: 'Kød og fisk', c: 0, k: ['kød', 'hakket', 'svin', 'okse', 'kalv', 'kylling', 'kalkun', 'bacon', 'pølse', 'pølser', 'skinke', 'laks', 'torsk', 'rejer', 'fisk', 'tun', '=lam', 'lammekød', 'medister', 'flæsk', 'mørbrad', 'culotte', 'entrecote', 'fars', '=and', 'spegepølse', 'serrano', 'chorizo', 'rullepølse', 'leverpostej', 'muslinger', 'sild', 'svinenakke', 'spareribs', 'ribs', 'pancetta', 'guanciale', 'salami', 'mortadella', 'ansjos', 'kammuslinger', 'sværdfisk', 'snapper', 'ørred', 'kielbasa', 'pepperoni', 'kuller', 'helleflynder'] },
+  { id: 'gront', name: 'Frugt og grønt', c: 2, k: ['løg', 'rødløg', 'forårsløg', 'skalotteløg', 'hvidløg', 'gulerod', 'gulerødder', 'kartof', 'tomat', 'cherrytomat', 'agurk', 'salat', 'peberfrugt', 'squash', 'aubergine', 'porre', 'selleri', 'citron', 'lime', 'æble', 'banan', 'bær', 'jordbær', 'hindbær', 'blåbær', 'persille', 'basilikum', 'koriander', 'dild', 'purløg', 'mynte', 'spinat', 'kål', 'grønkål', 'hvidkål', 'rødkål', 'spidskål', 'broccoli', 'blomkål', 'champignon', 'svampe', 'ingefær', 'chili', 'avocado', 'appelsin', 'pære', 'rødbede', 'majs', 'pastinak', 'ruccola', 'rucola', 'frisk', 'timian', 'rosmarin', 'salvie', 'citrongræs', 'bladselleri', 'fennikel', 'asparges', 'sukkerærter', 'bønnespirer', 'mango', 'ananas', 'vindruer', 'melon', 'kiwi', 'græskar', 'radiser', 'knoldselleri', 'jordskokker', 'escarole', 'radicchio', 'sneærter', 'pak choi', 'bladbede', 'brøndkarse', 'broccolini', 'grapefrugt', 'ferskner', 'nektariner', 'blommer', 'kirsebær', 'shiitake', 'jalapeño', 'poblano', 'grønne bønner', 'sortkål', 'collard', 'cikorie', 'frisée'] },
   { id: 'brod', name: 'Brød og bageri', c: 8, k: ['brød', 'boller', 'rugbrød', 'tortilla', 'pita', 'baguette', 'burgerboller', 'pitabrød', 'naan', 'toast', 'franskbrød', 'wraps', 'butterdej', 'filodej'] },
   { id: 'drikke', name: 'Drikkevarer', c: 3, k: ['vin', 'rødvin', 'hvidvin', 'juice', 'saft', 'sodavand', 'danskvand', 'cider', 'portvin', '=øl'] },
   { id: 'andet', name: 'Andet', c: 11, k: [] }
@@ -763,7 +983,7 @@ function render(scrollTop) {
   route = parseHash(); const m = $('#main');
   const cur = route.v === 'opskrift' ? 'opskrifter' : route.v;
   $$('[data-go]').forEach(b => { if (b.closest('.tabs,.bnav')) b.toggleAttribute('aria-current', b.dataset.go === cur), b.dataset.go === cur ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
-  if (route.v === 'opskrift') { const r = byId(route.id); if (!r) { location.replace('#opskrifter'); return; } m.innerHTML = detailHTML(r); bindDetail(r); }
+  if (route.v === 'opskrift') { const r = byId(route.id); if (!r && libState === 'load' && isLib(route.id)) { m.innerHTML = '<div class="view wrap"><p class="count" style="padding:40px 0">Henter opskriften …</p></div>'; return; } if (!r) { location.replace('#opskrifter'); return; } m.innerHTML = detailHTML(r); bindDetail(r); }
   else if (route.v === 'madplan') m.innerHTML = planHTML();
   else if (route.v === 'indkob') m.innerHTML = shopHTML();
   else if (route.v === 'mere') m.innerHTML = moreHTML();
@@ -786,7 +1006,9 @@ function filtered() {
     if (ui.quick === 'fav' && !r.fav) return false;
     if (ui.quick === 'fast' && !(totalMin(r) > 0 && totalMin(r) <= 30)) return false;
     if (ui.quick === 'new' && (r.cooked || []).length) return false;
-    if (words.length) { const hay = [r.title, r.desc, r.ings, (r.tags || []).join(' '), catOf(r.cat).name, r.notes].join(' ').toLowerCase(); if (!words.every(w => hay.includes(w))) return false; }
+    if (ui.book === 'egne' ? r.book && BOOKS[r.book] : ui.book && r.book !== ui.book) return false;
+    if (ui.diet && !(r.diet || []).includes(ui.diet)) return false;
+    if (words.length) { const b = BOOKS[r.book]; const hay = [r.title, r.desc, r.ings, (r.tags || []).join(' '), catOf(r.cat).name, r.notes, b ? b.name + ' ' + b.by : '', r.chapter, (r.main || []).join(' '), r.cuisine, (r.diet || []).join(' ')].join(' ').toLowerCase(); if (!words.every(w => hay.includes(w))) return false; }
     return true;
   });
   const by = {
@@ -799,13 +1021,15 @@ function filtered() {
 const starsHTML = n => `<span class="stars" aria-label="${n} af 5 stjerner">${[1, 2, 3, 4, 5].map(i => ico('star', i > n ? 'off' : '')).join('')}</span>`;
 function cardHTML(r, i) {
   const c = catOf(r.cat), t = totalMin(r);
-  return `<article class="card" style="--i:${Math.min(i, 16)};--c:${colOf(c)}">
-    <div class="media">${r.img ? `<img data-img="${esc(r.img)}" alt="">` : artHTML(r)}<span class="badge"><span class="sw"></span>${esc(c.name)}</span></div>
+  const sel = ui.sel && ui.sel.has(r.id), b = BOOKS[r.book];
+  return `<article class="card ${sel ? 'sel' : ''}" data-card="${esc(r.id)}" style="--i:${Math.min(i % 48, 16)};--c:${colOf(c)}">
+    <div class="media">${r.img ? `<img data-img="${esc(r.img)}" alt="">` : photoOf(r) ? photoImg(r) : artHTML(r)}<span class="badge"><span class="sw"></span>${esc(c.name)}</span></div>
     <button class="open" data-open="${esc(r.id)}" aria-label="Åbn ${esc(r.title)}"></button>
-    <button class="fav" data-fav="${esc(r.id)}" aria-pressed="${!!r.fav}" aria-label="Favorit">${ico('heart')}</button>
+    <button class="fav" data-fav="${esc(r.id)}" aria-pressed="${!!r.fav}" aria-label="Favorit">${ico('heart')}</button>${ui.sel ? `<span class="ck" aria-hidden="true">${ico('check')}</span>` : ''}
     <div class="cbody"><h3>${esc(r.title)}</h3>
       <div class="meta">${t ? `<span>${ico('clock')}${fmtMin(t)}</span>` : ''}<span>${ico('users')}${r.servings || '–'}</span>${r.rating ? starsHTML(r.rating) : ''}</div>
-      ${(r.tags || []).length ? `<div class="tags">${r.tags.slice(0, 3).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : ''}
+      ${(r.tags || []).length || (r.diet || []).length ? `<div class="tags">${[...(r.diet || []), ...(r.tags || [])].slice(0, 3).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : ''}
+      ${b ? `<span class="cbook">${esc(b.by)}${r.page ? ', s. ' + esc(r.page) : ''}</span>` : ''}
     </div></article>`;
 }
 const POT = `<svg class="potart" viewBox="0 0 360 260" aria-hidden="true">
@@ -821,12 +1045,16 @@ const POT = `<svg class="potart" viewBox="0 0 360 260" aria-hidden="true">
 function listHTML() {
   const list = filtered(), all = S.recipes, favs = all.filter(r => r.fav).length;
   const cats = S.cats.list.map(c => ({ c, n: all.filter(r => r.cat === c.id).length })).filter(x => x.n || ui.cat === x.c.id);
-  const tags = [...new Set(all.flatMap(r => r.tags || []))].sort((a, b) => a.localeCompare(b, 'da'));
+  const tc = {}; all.forEach(r => (r.tags || []).forEach(t => tc[t] = (tc[t] || 0) + 1));
+  const tags = Object.keys(tc).sort((a, b) => tc[b] - tc[a]).slice(0, 16).concat(ui.tag && !tc[ui.tag] ? [ui.tag] : []).sort((a, b) => a.localeCompare(b, 'da'));
   const samples = all.filter(r => r.sample).length;
   const quick = [['fav', 'Favoritter'], ['fast', 'Højst 30 min'], ['new', 'Ikke prøvet endnu']];
+  const books = Object.entries(BOOKS).map(([k, b]) => ({ k, b, n: all.filter(r => r.book === k).length })).filter(x => x.n || ui.book === x.k);
+  const own = all.filter(r => !BOOKS[r.book]).length;
+  const diets = [['vegetar', 'Vegetar'], ['vegansk', 'Vegansk'], ['glutenfri', 'Glutenfri'], ['mælkefri', 'Mælkefri']];
   return `<div class="view">
   <section class="hero"><div class="wrap">
-    <div><h1>Opskrifter</h1><p class="sub">${all.length} ${all.length === 1 ? 'opskrift' : 'opskrifter'}${favs ? ` · ${favs} ${favs === 1 ? 'favorit' : 'favoritter'}` : ''}</p>
+    <div><h1>Opskrifter</h1><p class="sub">${all.length} ${all.length === 1 ? 'opskrift' : 'opskrifter'}${favs ? ` · ${favs} ${favs === 1 ? 'favorit' : 'favoritter'}` : ''}${libState === 'load' ? ' · henter bøgerne …' : ''}</p>
       <label class="search"><svg class="ico"><use href="#i-search"/></svg><span class="vh">Søg</span><input id="q" type="search" placeholder="Søg i navn, ingredienser og mærker" value="${esc(ui.q)}" autocomplete="off" enterkeyhint="search"></label>
       <div class="acts"><button class="btn light" id="new">${ico('plus')}Ny opskrift</button><button class="btn ghostw" id="rand">${ico('dice')}Hvad skal vi have?</button></div>
     </div>${POT}
@@ -834,42 +1062,63 @@ function listHTML() {
   <div class="wrap">
     <div class="filters">
       <div class="chips" role="group" aria-label="Kategorier"><button class="chip" data-cat="" aria-pressed="${!ui.cat}">Alle <span class="c">${all.length}</span></button>${cats.map(({ c, n }) => `<button class="chip" data-cat="${esc(c.id)}" aria-pressed="${ui.cat === c.id}" style="--c:${colOf(c)}"><span class="sw"></span>${esc(c.name)} <span class="c">${n}</span></button>`).join('')}</div>
+      ${books.length ? `<div class="chips" role="group" aria-label="Bøger"><button class="chip sm" data-book="" aria-pressed="${!ui.book}">${ico('book')}Alle bøger</button>${books.map(({ k, b, n }) => `<button class="chip sm" data-book="${k}" aria-pressed="${ui.book === k}">${esc(b.by)} <span class="c">${n}</span></button>`).join('')}${own ? `<button class="chip sm" data-book="egne" aria-pressed="${ui.book === 'egne'}">Egne opskrifter <span class="c">${own}</span></button>` : ''}</div>` : ''}
       <div class="ftools">
-        <div class="chips" role="group" aria-label="Hurtige filtre" style="flex:1">${quick.map(([k, l]) => `<button class="chip sm" data-quick="${k}" aria-pressed="${ui.quick === k}">${k === 'fav' ? ico('heart') : k === 'fast' ? ico('clock') : ico('flame')}${l}</button>`).join('')}${tags.map(t => `<button class="chip sm" data-tag="${esc(t)}" aria-pressed="${ui.tag === t}">#${esc(t)}</button>`).join('')}</div>
+        <div class="chips" role="group" aria-label="Hurtige filtre" style="flex:1">${quick.map(([k, l]) => `<button class="chip sm" data-quick="${k}" aria-pressed="${ui.quick === k}">${k === 'fav' ? ico('heart') : k === 'fast' ? ico('clock') : ico('flame')}${l}</button>`).join('')}${diets.map(([k, l]) => `<button class="chip sm" data-diet="${k}" aria-pressed="${ui.diet === k}">${ico('leaf')}${l}</button>`).join('')}${tags.map(t => `<button class="chip sm" data-tag="${esc(t)}" aria-pressed="${ui.tag === t}">#${esc(t)}</button>`).join('')}</div>
+        <button class="btn sm" id="selmode" aria-pressed="${!!ui.sel}">${ico('check')}${ui.sel ? 'Færdig' : 'Vælg flere'}</button>
         <label class="row"><span class="vh">Sortér</span><select class="sel" id="sort">${[['new', 'Nyeste først'], ['az', 'A–Å'], ['time', 'Hurtigst først'], ['rating', 'Bedst bedømt'], ['cooked', 'Oftest lavet'], ['recent', 'Senest lavet']].map(([k, l]) => `<option value="${k}" ${ui.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       </div>
       ${samples && samples === all.length ? `<div class="note"><span style="flex:1"><b>Her er ${samples} eksempler, så du kan se, hvordan det virker.</b> Fjern dem, når du har lagt dine egne ind.</span><button class="btn sm" id="rmsamples">Fjern eksemplerne</button></div>` : ''}
     </div>
-    ${list.length ? `<div class="grid" id="grid">${list.map(cardHTML).join('')}</div>` :
+    ${ui.sel ? `<div class="selbar" id="selbar">${selbarHTML(list)}</div>` : ''}
+    ${list.length ? `<div class="grid ${ui.sel ? 'selmode' : ''}" id="grid">${list.slice(0, ui.limit).map(cardHTML).join('')}</div><div class="moreb" id="moreb">${moreBtn(list)}</div>` :
       all.length ? `<div class="empty"><svg class="big" viewBox="0 0 120 120">${MOTIFS.bowl.replaceAll('#fff', 'currentColor')}</svg><h2>Ingen opskrifter passer</h2><p>Prøv et andet søgeord, eller nulstil filtrene.</p><button class="btn" id="clearf">Nulstil filtre</button></div>` :
       `<div class="empty"><svg class="big" viewBox="0 0 120 120">${MOTIFS.pot.replaceAll('#fff', 'currentColor')}</svg><h2>Din kogebog er tom</h2><p>Læg din første opskrift ind. Du kan også sætte en hel opskrift ind som tekst.</p><button class="btn pri" id="new2">${ico('plus')}Ny opskrift</button></div>`}
   </div></div>`;
+}
+const moreBtn = list => list.length > ui.limit ? `<button class="btn" id="more">${ico('down')}Vis flere (${list.length - ui.limit} mere)</button>` : (list.length > 48 ? `<p class="count">Alle ${list.length} vises.</p>` : '');
+function selbarHTML(list) {
+  const n = ui.sel.size;
+  return `<b>${n ? `${n} ${n === 1 ? 'opskrift' : 'opskrifter'} valgt` : 'Tryk på de opskrifter, du vil slette'}</b><button class="btn sm" id="sel-all">Vælg alle ${list.length} viste</button>${n ? `<button class="btn sm" id="sel-none">Fravælg</button><button class="btn sm danger" id="sel-del">${ico('trash')}Slet ${n}</button>` : ''}<button class="btn sm" id="sel-done">Færdig</button>`;
 }
 function refreshList() { const y = scrollY; const m = $('#main'); m.innerHTML = listHTML(); hydrate(m); const v = $('.view', m); if (v) v.style.animation = 'none'; scrollTo(0, y); }
 function refreshGrid() {
   const g = $('#grid'), list = filtered();
   if (!g || !list.length) { refreshList(); const q = $('#q'); if (q && ui.q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } return; }
-  g.innerHTML = list.map(cardHTML).join(''); hydrate(g);
+  g.innerHTML = list.slice(0, ui.limit).map(cardHTML).join(''); hydrate(g);
+  const mb = $('#moreb'); if (mb) mb.innerHTML = moreBtn(list); const sb = $('#selbar'); if (sb) sb.innerHTML = selbarHTML(list);
 }
+addEventListener('claude:export', (e) => { if (route.v !== 'opskrifter') return; try { e.detail.setRows('#grid', filtered().map(r => ({ Navn: r.title, Kategori: catOf(r.cat).name, Bog: bookLabel(r), Tid: fmtMin(totalMin(r)), Portioner: String(r.servings || ''), Kost: (r.diet || []).join(', '), Ingredienser: ingLines(r).join('; '), Favorit: r.fav ? 'ja' : '' }))); } catch (err) { /* ingen eksport */ } });
 document.addEventListener('input', (e) => {
-  if (e.target.id === 'q') { ui.q = e.target.value; refreshGrid(); }
+  if (e.target.id === 'q') { ui.q = e.target.value; ui.limit = 48; refreshGrid(); }
 });
 document.addEventListener('change', (e) => {
   if (e.target.id === 'sort') { ui.sort = e.target.value; LS.set('sort', ui.sort); refreshGrid(); }
 });
 document.addEventListener('click', async (e) => {
   const t = e.target.closest('button,[data-open]'); if (!t) return;
+  if (t.dataset.open && ui.sel && t.closest('#grid')) { const id = t.dataset.open; ui.sel.has(id) ? ui.sel.delete(id) : ui.sel.add(id); const c = t.closest('.card'); if (c) c.classList.toggle('sel', ui.sel.has(id)); const sb = $('#selbar'); if (sb) sb.innerHTML = selbarHTML(filtered()); return; }
   if (t.dataset.open) { location.hash = 'opskrift-' + t.dataset.open; return; }
   if (t.dataset.fav) { const r = byId(t.dataset.fav); r.fav = !r.fav; touch(r); commit(); t.setAttribute('aria-pressed', r.fav); if (r.fav) { t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); burst(e.clientX, e.clientY, 10); } return; }
-  if (t.dataset.cat != null && t.closest('.filters')) { ui.cat = ui.cat === t.dataset.cat ? '' : t.dataset.cat; refreshList(); return; }
-  if (t.dataset.quick) { ui.quick = ui.quick === t.dataset.quick ? '' : t.dataset.quick; refreshList(); return; }
-  if (t.dataset.tag != null && t.closest('.filters')) { ui.tag = ui.tag === t.dataset.tag ? '' : t.dataset.tag; refreshList(); return; }
+  if (t.dataset.cat != null && t.closest('.filters')) { ui.cat = ui.cat === t.dataset.cat ? '' : t.dataset.cat; ui.limit = 48; refreshList(); return; }
+  if (t.dataset.quick) { ui.quick = ui.quick === t.dataset.quick ? '' : t.dataset.quick; ui.limit = 48; refreshList(); return; }
+  if (t.dataset.tag != null && t.closest('.filters')) { ui.tag = ui.tag === t.dataset.tag ? '' : t.dataset.tag; ui.limit = 48; refreshList(); return; }
+  if (t.dataset.book != null && t.closest('.filters')) { ui.book = ui.book === t.dataset.book ? '' : t.dataset.book; ui.limit = 48; refreshList(); return; }
+  if (t.dataset.diet && t.closest('.filters')) { ui.diet = ui.diet === t.dataset.diet ? '' : t.dataset.diet; ui.limit = 48; refreshList(); return; }
   if (t.dataset.timer) { e.stopPropagation(); timers.start(+t.dataset.timer, t.dataset.tl || 'Timer'); return; }
   switch (t.id) {
     case 'new': case 'new2': openEditor(null); break;
     case 'rand': randomDish(); break;
-    case 'clearf': ui.q = ''; ui.cat = ''; ui.tag = ''; ui.quick = ''; refreshList(); break;
+    case 'clearf': ui.q = ''; ui.cat = ''; ui.tag = ''; ui.quick = ''; ui.book = ''; ui.diet = ''; ui.limit = 48; refreshList(); break;
     case 'rmsamples': removeSamples(); break;
+    case 'more': { const y = scrollY; ui.limit += 96; refreshGrid(); scrollTo(0, y); break; }
+    case 'selmode': ui.sel = ui.sel ? null : new Set(); refreshList(); break;
+    case 'sel-done': ui.sel = null; refreshList(); break;
+    case 'sel-all': filtered().forEach(r => ui.sel.add(r.id)); if (ui.limit < filtered().length) ui.limit = filtered().length; refreshGrid(); break;
+    case 'sel-none': ui.sel.clear(); refreshGrid(); break;
+    case 'sel-del': { const rs = S.recipes.filter(r => ui.sel.has(r.id)); if (!rs.length) break; const nb = rs.filter(r => r.lib).length;
+      if (!(await ask(`Slet ${rs.length} ${rs.length === 1 ? 'opskrift' : 'opskrifter'}?`, nb ? `${nb} af dem er fra bøgerne og kan hentes tilbage under Mere. Du kan også fortryde lige bagefter.` : 'Du kan fortryde lige bagefter.', 'Slet'))) break;
+      ui.sel = new Set(); deleteMany(rs); break; }
   }
 });
 document.addEventListener('keydown', (e) => {
@@ -880,6 +1129,16 @@ async function removeSamples() {
   if (!(await ask(`Fjern ${s.length} eksempler?`, 'Dine egne opskrifter bliver liggende.', 'Fjern dem'))) return;
   const now = Date.now(); s.forEach(r => S.del[r.id] = now); S.recipes = S.recipes.filter(r => !r.sample); commit(); render(); toast('Eksemplerne er fjernet.');
 }
+/* Sletter flere på én gang. Bogopskrifter bliver husket som slettede, så de ikke kommer igen, og kan hentes tilbage under Mere. */
+function deleteMany(rs, quiet) {
+  const ids = new Set(rs.map(r => r.id)), now = Date.now(), before = S.recipes.slice(), planBefore = JSON.stringify(S.plan.days);
+  S.recipes = S.recipes.filter(r => !ids.has(r.id)); ids.forEach(id => S.del[id] = now);
+  Object.keys(S.plan.days).forEach(k => { S.plan.days[k] = S.plan.days[k].filter(x => !ids.has(x.r)); if (!S.plan.days[k].length) delete S.plan.days[k]; });
+  commit(); commit('plan'); render();
+  if (!quiet) toast(`${rs.length} ${rs.length === 1 ? 'opskrift er slettet' : 'opskrifter er slettet'}.`, 'Fortryd', () => { ids.forEach(id => delete S.del[id]); S.recipes = before; S.plan.days = JSON.parse(planBefore); rs.forEach(touchIfOwn); commit(); commit('plan'); render(); });
+}
+const touchIfOwn = r => { if (!r.lib || r.updated) r.updated = Date.now(); };
+function restoreLib(ids) { ids.forEach(id => delete S.del[id]); injectLib(); commit(); }
 
 /* ================= Opskrift: visning ================= */
 function detailHTML(r) {
@@ -891,9 +1150,9 @@ function detailHTML(r) {
   const steps = stepLines(r);
   const src = String(r.src || '').trim(), isUrl = /^https?:\/\//i.test(src);
   return `<div class="view" style="--c:${colOf(c)}">
-  <section class="dhero" style="--c:${colOf(c)}">${r.img ? `<div class="pic"><img data-img="${esc(r.img)}" alt=""></div>` : artHTML(r)}
-    <div class="wrap"><div class="bar"><button class="icb" data-go="opskrifter" aria-label="Tilbage">${ico('left')}</button><div class="row"><button class="icb fav" data-fav="${esc(r.id)}" aria-pressed="${!!r.fav}" style="position:static" aria-label="Favorit">${ico('heart')}</button><button class="icb" id="d-edit" aria-label="Rediger">${ico('edit')}</button></div></div>
-      <div><span class="kick"><span class="sw"></span>${esc(c.name)}${(r.tags || []).length ? ' · ' + r.tags.map(esc).join(', ') : ''}</span><h1>${esc(r.title)}</h1>${r.desc ? `<p class="lead">${esc(r.desc)}</p>` : ''}</div>
+  <section class="dhero" style="--c:${colOf(c)}">${r.img ? `<div class="pic"><img data-img="${esc(r.img)}" alt=""></div>` : photoOf(r) ? `<div class="pic lib">${photoImg(r)}</div>` : artHTML(r)}
+    <div class="wrap"><div class="bar"><button class="icb" data-go="opskrifter" aria-label="Tilbage">${ico('left')}</button><div class="row"><button class="icb fav" data-fav="${esc(r.id)}" aria-pressed="${!!r.fav}" style="position:static" aria-label="Favorit">${ico('heart')}</button><button class="icb" id="d-edit" aria-label="Rediger">${ico('edit')}</button><button class="icb" id="d-del" aria-label="Slet opskriften">${ico('trash')}</button></div></div>
+      <div><span class="kick"><span class="sw"></span>${esc(c.name)}${(r.tags || []).length ? ' · ' + r.tags.map(esc).join(', ') : ''}${BOOKS[r.book] ? ' · ' + esc(BOOKS[r.book].by) : ''}</span><h1>${esc(r.title)}</h1>${r.desc ? `<p class="lead">${esc(r.desc)}</p>` : ''}</div>
     </div></section>
   <div class="wrap">
     <div class="facts">
@@ -902,6 +1161,7 @@ function detailHTML(r) {
       <div><span class="k">${ico('flame')}Sværhed</span><span class="v">${['–', 'Nem', 'Mellem', 'Udfordrende'][r.diff || 0]}</span></div>
       <div><span class="k">${ico('star')}Din bedømmelse</span><span class="rate" role="group" aria-label="Bedømmelse">${[1, 2, 3, 4, 5].map(i => `<button data-rate="${i}" class="${i <= (r.rating || 0) ? 'on' : ''}" aria-label="${i} stjerner">${ico('star')}</button>`).join('')}</span></div>
     </div>
+    ${attrsHTML(r)}
     <div class="dacts">
       ${steps.length ? `<button class="btn pri" id="d-cook">${ico('play')}Start madlavning</button>` : ''}
       <button class="btn" id="d-shop">${ico('cart')}Til indkøbslisten</button>
@@ -915,13 +1175,38 @@ function detailHTML(r) {
         ${n !== (r.servings || 4) ? `<p class="cooked">Omregnet fra ${r.servings || 4} portioner. <button class="link" id="s-reset">Nulstil</button></p>` : ''}
       </section>
       <section class="panel"><h2>Sådan gør du</h2>
-        <ol class="steps">${steps.map((s, i) => `<li class="step ${sd[i] ? 'on' : ''}" data-step="${i}"><span class="no"></span><p>${stepHTML(s, r.title)}</p></li>`).join('') || '<p class="count">Ingen trin endnu.</p>'}</ol>
+        <ol class="steps">${steps.map((s, i) => `<li class="step ${sd[i] ? 'on' : ''}" data-step="${i}"><span class="no"></span><p>${stepHTML(s, r.title)}</p></li>`).join('') || (BOOKS[r.book] ? `<p class="booknote">Fremgangsmåden står i ${esc(BOOKS[r.book].name)}${r.page ? ` på side ${esc(r.page)}` : ''}${r.chapter ? ` (kapitlet ${esc(r.chapter)})` : ''}. Tryk på blyanten øverst, hvis du vil skrive den ind med dine egne ord. Så bliver tiderne til timere.</p>` : '<p class="count">Ingen trin endnu.</p>')}</ol>
         ${r.notes ? `<div class="notes"><h3>Noter</h3><p>${esc(r.notes)}</p></div>` : ''}
+        ${BOOKS[r.book] ? `<p class="src">${ico('book')} Fra bogen: ${esc(bookLabel(r))}</p>` : ''}
+        ${photoOf(r) ? photoCredit(r) : ''}
         ${src ? `<p class="src">${ico('link')} Kilde: ${isUrl ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(src)}</a>` : esc(src)}</p>` : ''}
         <p class="cooked" id="d-cooked">${cooked.length ? `Lavet ${cooked.length} ${cooked.length === 1 ? 'gang' : 'gange'}, senest ${fmtDate(Math.max(...cooked))}.` : 'Ikke lavet endnu.'} Tilføjet ${fmtDate(r.created || Date.now())}.</p>
       </section>
     </div>
   </div></div>`;
+}
+function photoCredit(r) {
+  const l = LIBM.get(r.id) || r, u = String(l.photoUrl || ''), src = /pixabay\.com/.test(u) ? 'Pixabay' : 'Wikimedia Commons';
+  return `<p class="src">${ico('image')} Foto af en lignende ret, ikke nødvendigvis præcis denne opskrift: ${esc(l.photoBy || 'ukendt fotograf')}${l.photoLic ? ', ' + esc(l.photoLic) : ''}, ${/^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${src}</a>` : src}. Læg dit eget foto ind med blyanten.</p>`;
+}
+function attrsHTML(r) {
+  const al = allergensOf(r), b = BOOKS[r.book];
+  const A = [
+    b && ['Fra bogen', `${esc(b.by)}: ${esc(b.name)}${r.page ? `, side ${esc(r.page)}` : ''}${r.chapter ? `<br><small>Kapitel: ${esc(r.chapter)}</small>` : ''}`],
+    r.yield && ['Giver', esc(String(r.yield).replace(/^Giver\s+/i, ''))],
+    +r.cook ? ['Tilberedning', fmtMin(r.cook)] : null,
+    +r.rest ? ['Hvile- eller ventetid', fmtMin(r.rest)] : null,
+    (r.diet || []).length && ['Kost', esc(r.diet.map(cap).join(', ')) + (r.dietGuess ? '<br><small>Skønnet ud fra ingredienserne</small>' : '')],
+    al.length && ['Kan indeholde', esc(al.join(', ')) + '<br><small>Fundet i ingredienslisten. Tjek selv emballagen.</small>'],
+    (r.main || []).length && ['Hovedingredienser', esc(r.main.join(', '))],
+    r.cuisine && ['Køkken', esc(r.cuisine)],
+    r.season && ['Sæson', esc(r.season)],
+    (r.equip || []).length && ['Udstyr', esc(r.equip.join(', '))],
+    (r.freeze || r.ahead) && ['Planlægning', [r.freeze && 'Kan fryses', r.ahead && 'Kan laves i forvejen'].filter(Boolean).join(' · ')],
+    r.keeps && ['Holdbarhed', esc(r.keeps)],
+    r.serve && ['Server med', esc(r.serve)]
+  ].filter(Boolean);
+  return A.length ? `<div class="attrs">${A.map(([k, v]) => `<div><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}</div>` : '';
 }
 function bindDetail(r) {
   const m = $('#main');
@@ -935,6 +1220,7 @@ function bindDetail(r) {
   $$('[data-step]', m).forEach(el => el.onclick = (e) => { if (e.target.closest('.tbtn')) return; const sd = ui.stepsDone[r.id] = ui.stepsDone[r.id] || {}; sd[el.dataset.step] = !sd[el.dataset.step]; el.classList.toggle('on', sd[el.dataset.step]); });
   $$('[data-rate]', m).forEach(b => b.onclick = () => { const v = +b.dataset.rate; r.rating = r.rating === v ? 0 : v; touch(r); commit(); $$('[data-rate]', m).forEach(x => x.classList.toggle('on', +x.dataset.rate <= r.rating)); });
   $('#d-edit', m).onclick = () => openEditor(r.id);
+  $('#d-del', m).onclick = async () => { if (!(await ask(`Slet ${r.title}?`, r.lib ? 'Den forsvinder fra din kogebog. Du kan hente den tilbage under Mere.' : 'Du kan fortryde lige bagefter.', 'Slet'))) return; deleteRecipe(r); };
   const ck = $('#d-cook', m); if (ck) ck.onclick = () => cook.open(r);
   $('#d-shop', m).onclick = () => { const f = (ui.scale[r.id] || r.servings || 4) / (r.servings || 4); addRecipeToShop(r, f); };
   $('#d-plan', m).onclick = () => planPickDay(r);
@@ -948,6 +1234,7 @@ function recipeText(r, f = 1) {
   ingLines(r).forEach(l => { if (isHead(l)) lines.push('', headText(l) + ':'); else { const p = parseIng(l); lines.push('• ' + (p.q != null ? fmtQ(p, f) + ' ' + p.name : p.raw)); } });
   lines.push('', 'SÅDAN GØR DU'); stepLines(r).forEach((s, i) => lines.push(`${i + 1}. ${s}`));
   if (r.notes) lines.push('', 'NOTER', r.notes);
+  if (BOOKS[r.book]) lines.push('', 'Fra bogen: ' + bookLabel(r));
   if (r.src) lines.push('', 'Kilde: ' + r.src);
   return lines.join('\n');
 }
@@ -970,7 +1257,7 @@ function addRecipeToShop(r, f = 1) {
 }
 
 /* ================= Redigering ================= */
-const ed = { id: null, img: '', imgData: null, diff: 1 };
+const ed = { id: null, img: '', imgData: null, diff: 1, diet: new Set() };
 const edDlg = $('#ed');
 function catOptions(sel) { return S.cats.list.map(c => `<option value="${esc(c.id)}" ${c.id === sel ? 'selected' : ''}>${esc(c.name)}</option>`).join(''); }
 function setPhoto(data) {
@@ -985,11 +1272,16 @@ async function openEditor(id, preset) {
   $('#ed-tags').value = (v.tags || []).join(', '); $('#ed-serv').value = v.servings || 4; $('#ed-prep').value = v.prep || ''; $('#ed-cook').value = v.cook || '';
   ed.diff = v.diff || 1; $$('#ed-diff button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === ed.diff));
   $('#ed-ings').value = v.ings || ''; $('#ed-steps').value = v.steps || ''; $('#ed-notes').value = v.notes || ''; $('#ed-src').value = v.src || '';
+  $('#ed-book').innerHTML = `<option value="">Ingen af bøgerne</option>` + Object.entries(BOOKS).map(([k, b]) => `<option value="${k}" ${v.book === k ? 'selected' : ''}>${esc(b.by)}: ${esc(b.name)}</option>`).join('');
+  $('#ed-page').value = v.page || ''; $('#ed-yield').value = v.yield || ''; $('#ed-rest').value = v.rest || ''; $('#ed-cuisine').value = v.cuisine || ''; $('#ed-season').value = v.season || '';
+  ed.diet = new Set(v.diet || []); $$('#ed-diet button').forEach(b => b.setAttribute('aria-pressed', ed.diet.has(b.dataset.v)));
+  $('#ed-main').value = (v.main || []).join(', '); $('#ed-equip').value = (v.equip || []).join(', '); $('#ed-freeze').checked = !!v.freeze; $('#ed-ahead').checked = !!v.ahead; $('#ed-keeps').value = v.keeps || ''; $('#ed-serve').value = v.serve || '';
   $('#ed-del').hidden = !r; $('#ed-paste-note').hidden = !!r;
   setPhoto(ed.img ? await IMG.get(ed.img) : null);
   if (preset && preset.imgData) { ed.imgData = preset.imgData; setPhoto(preset.imgData); }
   edDlg.showModal(); $('.sb', edDlg).scrollTop = 0; if (!r) setTimeout(() => $('#ed-title').focus(), 60);
 }
+$$('#ed-diet button').forEach(b => b.onclick = () => { const k = b.dataset.v; ed.diet.has(k) ? ed.diet.delete(k) : ed.diet.add(k); b.setAttribute('aria-pressed', ed.diet.has(k)); });
 $$('#ed-diff button').forEach(b => b.onclick = () => { ed.diff = +b.dataset.v; $$('#ed-diff button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
 $('#ed-photo').addEventListener('click', (e) => { if (e.target.closest('#ed-rmimg')) { ed.imgData = null; ed.rmImg = true; setPhoto(null); return; } $('#ed-file').click(); });
 $('#ed-photo').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#ed-file').click(); } });
@@ -1010,6 +1302,10 @@ $('#edf').addEventListener('submit', async (e) => {
   if (!r) { r = { id: uid(), created: now, cooked: [], fav: false, rating: 0, img: '' }; S.recipes.push(r); }
   Object.assign(r, { title, desc: $('#ed-desc').value.trim(), cat: $('#ed-cat').value, tags: [...new Set($('#ed-tags').value.split(',').map(s => s.trim().replace(/^#/, '').toLowerCase()).filter(Boolean))],
     servings: Math.max(1, +$('#ed-serv').value || 4), prep: +$('#ed-prep').value || 0, cook: +$('#ed-cook').value || 0, diff: ed.diff, ings: $('#ed-ings').value.trim(), steps: $('#ed-steps').value.trim(), notes: $('#ed-notes').value.trim(), src: $('#ed-src').value.trim(), updated: now });
+  const list = id => [...new Set($(id).value.split(',').map(x => x.trim()).filter(Boolean))];
+  const diet = [...ed.diet]; if (r.dietGuess && (r.diet || []).join() !== diet.join()) r.dietGuess = false;
+  Object.assign(r, { book: $('#ed-book').value, page: +$('#ed-page').value || '', yield: $('#ed-yield').value.trim(), rest: +$('#ed-rest').value || 0, cuisine: $('#ed-cuisine').value.trim(), season: $('#ed-season').value,
+    diet, main: list('#ed-main'), equip: list('#ed-equip'), freeze: $('#ed-freeze').checked, ahead: $('#ed-ahead').checked, keeps: $('#ed-keeps').value.trim(), serve: $('#ed-serve').value.trim() });
   delete r.sample;
   if (ed.imgData) { const iid = uid(); await IMG.put(iid, ed.imgData); r.img = iid; }
   else if (ed.rmImg) r.img = '';
@@ -1027,7 +1323,7 @@ function deleteRecipe(r) {
   const idx = S.recipes.indexOf(r); S.recipes.splice(idx, 1); S.del[r.id] = Date.now();
   Object.keys(S.plan.days).forEach(k => { S.plan.days[k] = S.plan.days[k].filter(x => x.r !== r.id); });
   commit(); commit('plan'); go('opskrifter');
-  toast(`${r.title} er slettet.`, 'Fortryd', () => { delete S.del[r.id]; r.updated = Date.now(); S.recipes.splice(idx, 0, r); commit(); render(); });
+  toast(`${r.title} er slettet.`, 'Fortryd', () => { delete S.del[r.id]; touchIfOwn(r); S.recipes.splice(idx, 0, r); commit(); render(); });
 }
 
 /* Indsæt en hel opskrift som tekst: fordel den i felterne. */
@@ -1080,7 +1376,7 @@ function ask(title, text, ok = 'OK') {
   });
 }
 function recipePicker(title, onPick, opts = {}) {
-  const draw = (q) => { q = q.toLowerCase(); const l = S.recipes.filter(r => !q || (r.title + ' ' + (r.tags || []).join(' ') + ' ' + catOf(r.cat).name).toLowerCase().includes(q)).sort((a, b) => a.title.localeCompare(b.title, 'da'));
+  const draw = (q) => { q = q.toLowerCase(); const l = S.recipes.filter(r => !q || (r.title + ' ' + (r.tags || []).join(' ') + ' ' + catOf(r.cat).name).toLowerCase().includes(q)).sort((a, b) => a.title.localeCompare(b.title, 'da')).slice(0, 80);
     $('#pk-list').innerHTML = l.map(r => `<button class="pk" data-pk="${esc(r.id)}" style="--c:${colOf(catOf(r.cat))}">${thumb(r)}<span><b>${esc(r.title)}</b><small>${esc(catOf(r.cat).name)}${totalMin(r) ? ' · ' + fmtMin(totalMin(r)) : ''}</small></span></button>`).join('') || `<p class="count">Ingen opskrifter passer.${opts.free ? ' Tryk "Tilføj som tekst" for at skrive retten ind uden opskrift.' : ''}</p>`; hydrate($('#pk-list')); };
   sheet(`<div class="sh"><h2>${esc(title)}</h2><button class="icb" data-close aria-label="Luk">${ico('x')}</button></div>
     <div class="sb"><label class="search" style="margin:0;max-width:none;box-shadow:none;border:1.5px solid var(--line)">${ico('search')}<input id="pk-q" placeholder="${opts.free ? 'Søg, eller skriv en ret uden opskrift' : 'Søg'}" autocomplete="off">${opts.free ? `<button class="btn sm pri" id="pk-free">Tilføj som tekst</button>` : ''}</label><div class="pick" id="pk-list"></div></div>`, title);
@@ -1097,7 +1393,7 @@ function randomDish() {
   <div class="sb"><div class="slot spin" id="slot"></div><div class="slotname" id="slotn">…</div><p class="count" style="text-align:center">Trækkes blandt ${pool.length} ${pool.length === 1 ? 'opskrift' : 'opskrifter'}${ui.cat || ui.q || ui.tag || ui.quick ? ' (dine filtre er brugt)' : ''}.</p></div>
   <div class="sf"><button class="btn" id="sl-again">${ico('dice')}Prøv igen</button><span class="spacer"></span><button class="btn" id="sl-plan" disabled>${ico('cal')}Til madplanen</button><button class="btn pri" id="sl-open" disabled>Åbn opskriften</button></div>`, 'Hvad skal vi have?');
   let pick = null;
-  const show = (r) => { const s = $('#slot'), c = catOf(r.cat); if (!s) return; s.style.setProperty('--c', colOf(c)); s.innerHTML = r.img ? `<div class="art">${motif(c.m)}</div><img data-img="${esc(r.img)}" alt="">` : `<div class="art">${motif(c.m)}</div>`; $('#slotn').textContent = r.title; };
+  const show = (r) => { const s = $('#slot'), c = catOf(r.cat); if (!s) return; s.style.setProperty('--c', colOf(c)); s.innerHTML = !r.img && photoOf(r) ? `<div class="art">${motif(c.m)}</div>${photoImg(r)}` : r.img ? `<div class="art">${motif(c.m)}</div><img data-img="${esc(r.img)}" alt="">` : `<div class="art">${motif(c.m)}</div>`; $('#slotn').textContent = r.title; };
   const spin = () => {
     $('#slot').classList.add('spin'); $('#sl-open').disabled = $('#sl-plan').disabled = true; const n = reduce() ? 1 : 16; let i = 0;
     const tick = () => { const r = pool[Math.floor(Math.random() * pool.length)]; if (i < n - 1) { const s = $('#slot'); if (!s) return; s.style.setProperty('--c', colOf(catOf(r.cat))); s.innerHTML = `<div class="art">${motif(catOf(r.cat).m)}</div>`; $('#slotn').textContent = r.title; i++; setTimeout(tick, 50 + i * i * 1.6); }
@@ -1189,17 +1485,33 @@ document.addEventListener('click', async (e) => {
 });
 
 /* ================= Mere: synkronisering, kategorier, sikkerhedskopi ================= */
+function acctHTML() {
+  const a = acct.state();
+  if (a.on) return `<div class="who"><span><b>${esc(a.name || 'Logget ind')}</b><br><small>Logget ind via claude.ai</small></span></div><p>Din kogebog gemmes i din egen konto: dine opskrifter, ændringer i bogopskrifterne, hvilke opskrifter du har slettet, kategorier, madplan og indkøbsliste. Det er det samme på alle enheder, hvor du åbner siden logget ind. Ingen andre kan se det. Billeder, du selv lægger ind, bliver i den browser, hvor du lagde dem ind.</p>${a.err ? `<p><b>${esc(a.err)}</b></p>` : ''}`;
+  if (!a.checked) return `<p>Forbinder til din konto …</p>`;
+  return `<p>Du er ikke logget ind, så alt gemmes kun i denne browser. Log ind på claude.ai, og åbn siden igen. Så gemmes din kogebog i din konto, også hvad du har slettet, og den er den samme på alle dine enheder.</p>${a.err ? `<p><b>${esc(a.err)}</b></p>` : ''}`;
+}
+function booksHTML() {
+  if (!LIB.length) return `<section class="box"><h2>${ico('book')}Bøgerne</h2><p>${libState === 'fail' ? 'Opskrifterne fra bøgerne kunne ikke hentes. Genindlæs siden for at prøve igen.' : 'Henter opskrifterne fra bøgerne …'}</p></section>`;
+  const rows = Object.entries(BOOKS).map(([k, b]) => { const all = LIB.filter(r => r.book === k), shown = S.recipes.filter(r => r.lib && r.book === k).length, gone = all.filter(r => S.del[r.id]).length;
+    return `<div class="bookrow"><span><b>${esc(b.name)}</b><small>${esc(b.by)} · ${shown} af ${all.length} opskrifter i din kogebog</small></span>${shown ? `<button class="btn sm" data-bkshow="${k}">Vis</button><button class="btn sm danger" data-bkhide="${k}">${ico('trash')}Fjern bogen</button>` : ''}${gone ? `<button class="btn sm" data-bkback="${k}">${ico('refresh')}Hent ${gone} tilbage</button>` : ''}</div>`; }).join('');
+  const gone = LIB.filter(r => S.del[r.id]).length;
+  return `<section class="box"><h2>${ico('book')}Bøgerne</h2><p>Opskrifterne fra nitten kogebøger ligger i din kogebog med ingredienser i danske mål og henvisning til siden i bogen, hvor fremgangsmåden står. Slet dem, du ikke vil have. De kommer ikke igen, før du henter dem tilbage her.</p>${rows}
+    ${gone ? `<div class="row" style="margin-top:12px"><button class="btn" id="bk-pick">${ico('list')}Hent enkelte opskrifter tilbage (${gone} slettet)</button></div>` : ''}</section>`;
+}
 function moreHTML() {
   const R = S.recipes, cooked = R.reduce((n, r) => n + (r.cooked || []).length, 0), top = [...R].sort((a, b) => (b.cooked || []).length - (a.cooked || []).length)[0];
   const st = sync.state();
   return `<div class="view wrap">
-    <div class="vhead"><div><h1>Mere</h1><p>Synkronisering, kategorier og sikkerhedskopi.</p></div></div>
+    <div class="vhead"><div><h1>Mere</h1><p>Konto, bøger, kategorier og sikkerhedskopi.</p></div></div>
     <div class="cards2">
-      <section class="box hl"><h2>${ico('cloud')}Synkronisering</h2>
+      <section class="box hl"><h2>${ico('user')}Din konto</h2>${acctHTML()}</section>
+      ${booksHTML()}
+      ${sync.possible() ? `<section class="box"><h2>${ico('cloud')}Google Drive</h2>
         ${sync.possible() ? (st.on ? `${st.user ? `<div class="who">${st.user.photo ? `<img src="${esc(st.user.photo)}" alt="" referrerpolicy="no-referrer">` : ''}<span><b>${esc(st.user.name || '')}</b><br><small>${esc(st.user.email || '')}</small></span></div>` : ''}<p>Dine opskrifter, billeder, madplan og indkøbsliste gemmes på din Google Drive og hentes automatisk på dine andre enheder. ${st.last ? 'Senest synkroniseret ' + new Date(st.last).toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' }) + '.' : ''}</p><div class="row"><button class="btn light" id="sy-now">${ico('refresh')}Synkronisér nu</button><button class="btn ghostw" id="sy-out">Log ud</button></div>`
           : `<p>Log ind med din Google-konto, så gemmes alt på din Google Drive og er det samme på telefon, tablet og computer. Programmet kan kun se sin egen skjulte mappe på din Drive, ikke dine andre filer.</p>${st.err ? `<p><b>${esc(st.err)}</b></p>` : ''}<div class="row"><button class="btn light" id="sy-in">${ico('cloud')}Log ind med Google</button></div>`)
-          : `<p>Synkronisering med Google virker i den udgave, der ligger på nettet (GitHub Pages). Her gemmes alt kun i denne browser. Brug sikkerhedskopien herunder til at flytte opskrifter.</p>`}
-      </section>
+          : ''}
+      </section>` : ''}
       <section class="box"><h2>${ico('book')}Din kogebog</h2>
         <div class="stat"><div><b>${R.length}</b><span>opskrifter</span></div><div><b>${R.filter(r => r.fav).length}</b><span>favoritter</span></div><div><b>${cooked}</b><span>gange lavet</span></div></div>
         ${top && (top.cooked || []).length ? `<p>Oftest lavet: <button class="link" data-open="${esc(top.id)}">${esc(top.title)}</button> (${top.cooked.length} gange).</p>` : '<p>Tryk "Lavet i dag" på en opskrift, så holder programmet regnskab med, hvad I spiser mest.</p>'}
@@ -1231,11 +1543,30 @@ document.addEventListener('click', async (e) => {
     const to = S.cats.list.find(x => x !== c).id; S.recipes.forEach(r => { if (r.cat === c.id) { r.cat = to; touch(r); } }); S.cats.list = S.cats.list.filter(x => x !== c); if (ui.cat === c.id) ui.cat = ''; commit('cats'); commit(); render(); return; }
   if (t.id === 'sy-in') sync.login(); if (t.id === 'sy-out') { sync.logout(); render(); } if (t.id === 'sy-now') sync.now(true);
   if (t.id === 'bk-save') exportFile(); if (t.id === 'bk-load') $('#bk-file').click();
+  if (t.dataset.bkshow) { ui.book = t.dataset.bkshow; ui.cat = ''; ui.tag = ''; ui.quick = ''; ui.diet = ''; ui.q = ''; ui.limit = 48; go('opskrifter'); return; }
+  if (t.dataset.bkhide) { const k = t.dataset.bkhide, b = BOOKS[k]; const rs = S.recipes.filter(r => r.lib && r.book === k && !r.updated), kept = S.recipes.filter(r => r.lib && r.book === k && r.updated).length;
+    if (!rs.length) { toast('Alle opskrifter fra bogen, der er tilbage, har du ændret, så de bliver liggende.'); return; }
+    if (!(await ask(`Fjern ${rs.length} opskrifter fra ${b.name}?`, `De forsvinder fra din kogebog, men kan hentes tilbage her.${kept ? ` ${kept} ${kept === 1 ? 'opskrift' : 'opskrifter'}, du har ændret eller gjort til favorit, bliver liggende.` : ''}`, 'Fjern'))) return;
+    deleteMany(rs); return; }
+  if (t.dataset.bkback) { const ids = LIB.filter(r => r.book === t.dataset.bkback && S.del[r.id]).map(r => r.id); restoreLib(ids); render(); toast(`${ids.length} opskrifter er hentet tilbage.`); return; }
+  if (t.id === 'bk-pick') { pickDeleted(); return; }
 });
+function pickDeleted() {
+  const draw = (q) => { q = q.toLowerCase(); const l = LIB.filter(r => S.del[r.id] && (!q || (r.title + ' ' + BOOKS[r.book].by).toLowerCase().includes(q))).sort((a, b) => a.title.localeCompare(b.title, 'da')).slice(0, 100);
+    $('#pk-list').innerHTML = l.map(r => `<button class="pk" data-back="${esc(r.id)}" style="--c:${colOf(catOf(r.cat))}">${thumb(r)}<span><b>${esc(r.title)}</b><small>${esc(BOOKS[r.book].by)}${r.page ? ', s. ' + esc(r.page) : ''}</small></span></button>`).join('') || '<p class="count">Ingen slettede bogopskrifter passer.</p>'; };
+  sheet(`<div class="sh"><h2>Hent opskrifter tilbage</h2><button class="icb" data-close aria-label="Luk">${ico('x')}</button></div>
+    <div class="sb"><label class="search" style="margin:0;max-width:none;box-shadow:none;border:1.5px solid var(--line)">${ico('search')}<input id="pk-q" placeholder="Søg blandt de slettede" autocomplete="off"></label><div class="pick" id="pk-list"></div></div>`, 'Hent opskrifter tilbage');
+  draw(''); const q = $('#pk-q'); q.oninput = () => draw(q.value);
+  $('#pk-list').onclick = (e) => { const b = e.target.closest('[data-back]'); if (!b) return; const r = LIBM.get(b.dataset.back); restoreLib([b.dataset.back]); b.remove(); toast(`${r ? r.title : 'Opskriften'} er hentet tilbage.`); if (!$('[data-back]', $('#pk-list'))) closeSheet(); };
+  dlg.addEventListener('close', () => { if (route.v === 'mere') render(); }, { once: true });
+}
+const DLP = (async () => { try { return window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { return null; } })();
 async function exportFile() {
   const images = {}; for (const r of S.recipes) if (r.img) { const d = await IMG.get(r.img); if (d) images[r.img] = d; }
-  const data = JSON.stringify({ app: 'opskrifter', v: 1, saved: new Date().toISOString(), data: S, images });
+  const data = JSON.stringify({ app: 'opskrifter', v: 1, saved: new Date().toISOString(), data: packLocal(), images });
   const name = `opskrifter-${dkey(new Date())}.json`;
+  let dl = null; try { dl = await Promise.race([DLP, new Promise(r => setTimeout(() => r(null), 3000))]); } catch (e) {}
+  if (dl) { try { await dl.save({ filename: name, data }); toast('Filen er gemt: ' + name); } catch (e) { toast('Filen blev ikke gemt. Prøv igen, eller kopiér i stedet.'); } return; }
   if (!sync.possible()) { copy(data); toast('Sikkerhedskopien er kopieret. Sæt den ind i en tekstfil, og gem den som .json.'); return; }
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast('Filen er gemt: ' + name); }
   catch (e) { copy(data); }
@@ -1251,26 +1582,89 @@ async function importFile(f) {
 function merge(a, b) {
   b = b || {}; const del = { ...(a.del || {}) };
   for (const [k, v] of Object.entries(b.del || {})) if (!del[k] || v > del[k]) del[k] = v;
-  const cut = Date.now() - 180 * 864e5; for (const k of Object.keys(del)) if (del[k] < cut) delete del[k];
+  const cut = Date.now() - 180 * 864e5; for (const k of Object.keys(del)) if (del[k] < cut && !isLib(k)) delete del[k];
   const m = new Map(); for (const r of [...(a.recipes || []), ...(b.recipes || [])]) { const o = m.get(r.id); if (!o || (r.updated || 0) > (o.updated || 0)) m.set(r.id, r); }
   const recipes = [...m.values()].filter(r => !(del[r.id] >= (r.updated || 0)));
   const pick = k => ((b[k] && b[k].t) || 0) > ((a[k] && a[k].t) || 0) ? b[k] : a[k];
-  return { v: 1, recipes, del, cats: pick('cats'), shop: pick('shop'), plan: pick('plan') };
+  const out = { v: 1, recipes, del, cats: pick('cats'), shop: pick('shop'), plan: pick('plan') };
+  const keep = S; S = out; injectLib(); S = keep; return out;
 }
 const canon = v => Array.isArray(v) ? '[' + v.map(canon).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().filter(k => v[k] !== undefined).map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}' : JSON.stringify(v === undefined ? null : v);
-const pack = s => canon({ v: 1, recipes: [...(s.recipes || [])].sort((x, y) => x.id < y.id ? -1 : 1), del: s.del || {}, cats: s.cats, shop: s.shop, plan: s.plan });
+const pack = s => canon({ v: 1, recipes: [...(s.recipes || [])].filter(stored).sort((x, y) => x.id < y.id ? -1 : 1), del: s.del || {}, cats: s.cats, shop: s.shop, plan: s.plan });
+
+/* ================= Konto (claude.ai-login) ================= */
+/* Når man er logget ind, gemmes alt i ens egen, private del af databasen: data/users/<id>/meta (slettede, kategorier, indkøb, madplan)
+   og ét dokument pr. egen eller ændret opskrift i data/users/<id>/lists/recipes. Uden login gemmes alt kun i browseren. */
+const acct = (() => {
+  const a = { on: false, checked: false, db: null, uid: '', name: '', err: '', got: { m: false, r: false }, meta: null, rec: new Map(), sent: new Map(), sentMeta: '', pending: false, timer: 0, q: Promise.resolve(), warned: false };
+  const base = () => 'data/users/' + a.uid;
+  const docId = id => String(id).replace(/[^A-Za-z0-9_.~:@+-]/g, '_');
+  const clone = v => JSON.parse(JSON.stringify(v));
+  const metaOf = () => clone({ v: 1, del: S.del, cats: S.cats, shop: S.shop, plan: S.plan });
+  const safe = () => !document.querySelector('dialog[open]') && !cook.on && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  function label() { const b = $('#sync'); if (!b) return false;
+    if (a.on) { b.dataset.s = a.err ? 'err' : 'ok'; $('#synclbl').textContent = a.err ? 'Konto: prøver igen' : (a.name ? a.name.split(' ')[0] + 's konto' : 'Gemt i din konto'); b.title = a.err || 'Gemt i din konto'; return true; }
+    if (a.checked && !sync.possible()) { b.dataset.s = 'off'; $('#synclbl').textContent = 'Kun i denne browser'; b.title = 'Log ind på claude.ai for at gemme i din konto'; return true; }
+    return false; }
+  async function init() {
+    let db = null, user = null;
+    try { [db, user] = await Promise.all([window.claude && claude.use ? claude.use('db') : null, window.claude && claude.use ? claude.use('user') : null]); } catch (e) { /* ingen konto */ }
+    try { if (db && user) a.uid = await user.id(); } catch (e) { a.uid = ''; }
+    a.checked = true;
+    if (!db || !a.uid) { label(); sync.label(); if (route.v === 'mere') render(); return; }
+    a.db = db;
+    user.me().then(me => { a.name = (me && me.name) || ''; label(); if (route.v === 'mere') render(); }).catch(() => {});
+    const to = setTimeout(() => { if (!a.on) { a.err = 'Kontoen svarer ikke lige nu. Dine ændringer gemmes i browseren imens.'; if (route.v === 'mere') render(); } }, 10000);
+    const fail = (e) => { a.err = 'Kontoen kunne ikke læses: ' + (e && e.message || 'ukendt fejl'); label(); if (route.v === 'mere') render(); };
+    db.doc(base() + '/meta').onSnapshot(sn => { if (sn.metadata && sn.metadata.hasPendingWrites) return; a.meta = sn.exists ? clone(sn.data()) : null; if (!(sn.metadata && sn.metadata.fromCache)) a.got.m = true; step(to); }, fail);
+    db.collection(base() + '/lists/recipes').onSnapshot(sn => { if (sn.metadata && sn.metadata.hasPendingWrites) return; a.rec = new Map(sn.docs.map(d => { const v = clone(d.data()); return [v.id || d.id, v]; })); if (!(sn.metadata && sn.metadata.fromCache)) a.got.r = true; step(to); }, fail);
+  }
+  function step(to) {
+    if (!a.on) {
+      if (!a.got.m || !a.got.r) return;
+      clearTimeout(to); a.on = true; a.err = '';
+      if (!a.meta && !a.rec.size && !LS.get('mig.' + a.uid, 0)) {
+        /* Første gang med denne konto: det, der ligger i browseren, bliver kontoens start. */
+        LS.set('mig.' + a.uid, 1); a.sent = new Map(); a.sentMeta = ''; push();
+        toast('Du er logget ind. Din kogebog gemmes nu i din konto.'); label(); if (safe()) render(); return;
+      }
+      LS.set('mig.' + a.uid, 1); apply(true); label(); return;
+    }
+    apply(false);
+  }
+  function apply(first) {
+    if (a.pending) return;
+    const m = a.meta || {}, recs = [...a.rec.values()];
+    const same = recs.length === a.sent.size && recs.every(r => a.sent.get(r.id) === canon(r)) && canon({ v: 1, del: m.del || {}, cats: m.cats, shop: m.shop, plan: m.plan }) === a.sentMeta;
+    if (same && !first) return;
+    S = { v: 1, recipes: recs.map(clone), del: { ...(m.del || {}) }, cats: m.cats && m.cats.list ? clone(m.cats) : S.cats, shop: m.shop ? clone(m.shop) : { t: 0, items: [] }, plan: m.plan ? clone(m.plan) : { t: 0, days: {} } };
+    injectLib();
+    a.sent = new Map(recs.map(r => [r.id, canon(r)])); a.sentMeta = canon(metaOf());
+    persist(); if (safe()) render(); else badge();
+  }
+  function run(fn) { a.q = a.q.then(fn).then(() => { if (a.err) { a.err = ''; label(); } }, (e) => { a.err = 'Kunne ikke gemme i kontoen. Prøver igen ved næste ændring.'; label(); if (!a.warned) { a.warned = true; toast(a.err); } a.sent.clear(); a.sentMeta = ''; }); }
+  function push() {
+    a.pending = false; clearTimeout(a.timer); if (!a.on) return;
+    const ids = new Set();
+    for (const r of S.recipes.filter(stored)) { ids.add(r.id); const doc = clone(r), c = canon(doc); if (a.sent.get(r.id) !== c) { a.sent.set(r.id, c); run(() => a.db.doc(base() + '/lists/recipes/' + docId(r.id)).set(doc)); } }
+    for (const id of [...a.sent.keys()]) if (!ids.has(id)) { a.sent.delete(id); run(() => a.db.doc(base() + '/lists/recipes/' + docId(id)).delete()); }
+    const m = metaOf(), mc = canon(m); if (mc !== a.sentMeta) { a.sentMeta = mc; run(() => a.db.doc(base() + '/meta').set(m)); }
+  }
+  function queue() { if (!a.on) return; a.pending = true; clearTimeout(a.timer); a.timer = setTimeout(push, 700); }
+  return { init, queue, flush: () => { if (a.pending) push(); }, label, get on() { return a.on; }, state: () => ({ on: a.on, checked: a.checked, name: a.name, err: a.err }) };
+})();
 
 /* ================= Google Drive ================= */
 /* Samme opsætning som Bokseprogram: Google Identity Services (token-model) og tilladelsen drive.appdata, som kun giver adgang til programmets skjulte mappe.
    Opskrifterne ligger i opskrifter.json, og hvert billede i sin egen fil, img-<id>.txt, så der ikke sendes alle billeder hver gang. */
 const sync = (() => {
-  /* Google-klient-id. Skift det ud med programmets eget, når det er oprettet i Google Cloud (se README.md). */
   const CLIENT = '198846036015-s61kaap9keeua6u51nt1c11h4g0vc4m3.apps.googleusercontent.com';
   const API = 'https://www.googleapis.com/drive/v3/files', UP = 'https://www.googleapis.com/upload/drive/v3/files', NAME = 'opskrifter.json';
   const g = { on: false, tok: null, exp: 0, fileId: LS.get('gfile', ''), client: null, loading: null, busy: false, again: false, last: 0, err: '', user: LS.get('guser', null) };
   const possible = () => /^https?:$/.test(location.protocol) && !/claude|anthropic|usercontent/.test(location.hostname);
   function set(s, lbl) { const b = $('#sync'); b.dataset.s = s; $('#synclbl').textContent = lbl; b.title = lbl; }
   function label() {
+    if (acct.label()) return;
     if (!possible()) return set('off', 'Kun på denne enhed');
     if (g.busy) return set('busy', 'Synkroniserer …');
     if (g.on) return set('ok', 'Synkroniseret');
@@ -1355,9 +1749,9 @@ const sync = (() => {
     document.addEventListener('visibilitychange', () => { if (!document.hidden && g.on) now(); });
     setInterval(() => { if (!document.hidden && g.on) { if (g.exp < Date.now()) fail(new Error('auth')), label(); else now(); } }, 45000);
   }
-  return { init, login, logout, now, possible, state: () => ({ on: g.on, last: g.last, err: g.err, user: g.user }) };
+  return { init, login, logout, now, possible, label, state: () => ({ on: g.on, last: g.last, err: g.err, user: g.user }) };
 })();
-$('#sync').onclick = () => { if (!sync.possible()) { go('mere'); return; } const s = sync.state(); if (s.on) sync.now(true); else sync.login(); };
+$('#sync').onclick = () => { if (acct.on || !sync.possible()) { go('mere'); return; } const s = sync.state(); if (s.on) sync.now(true); else sync.login(); };
 
 /* ================= Madlavning trin for trin ================= */
 const cook = {
@@ -1453,9 +1847,30 @@ const burst = (x, y, n = 10) => fx.add(x, y, n, 4, true);
 
 /* ================= Start ================= */
 persist(); render(); sync.init();
+fetch('library.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(a => {
+  LIB = a.map(libRecipe); LIB.forEach(r => LIBM.set(r.id, r)); libState = 'ok'; injectLib();
+  const calm = () => !document.querySelector('dialog[open]') && !cook.on && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if (calm()) render(); else badge();
+  /* Nyere fotos ligger samlet i ét billede pr. pakke (photos/<f>.webp, 560×420 pr. foto); fo = [kolonne, række]. */
+  const packs = {}; a.forEach(x => { if (typeof x.f === 'string' && Array.isArray(x.fo)) (packs[x.f] = packs[x.f] || []).push(x); });
+  for (const [k, xs] of Object.entries(packs)) {
+    const im = new Image(); im.decoding = 'async';
+    im.onload = () => {
+      const cv = document.createElement('canvas'); cv.width = 560; cv.height = 420; const g = cv.getContext('2d');
+      for (const x of xs) {
+        g.clearRect(0, 0, 560, 420); g.drawImage(im, x.fo[0] * 560, x.fo[1] * 420, 560, 420, 0, 0, 560, 420);
+        const l = LIBM.get(x.id); if (l) l.photo = cv.toDataURL('image/webp', 0.85);
+      }
+      if (calm()) render();
+    };
+    im.src = 'photos/' + k + '.webp';
+  }
+}).catch(() => { libState = 'fail'; toast('Opskrifterne fra bøgerne kunne ikke hentes. Genindlæs siden for at prøve igen.'); if (route.v !== 'opskrift') render(); });
+acct.init();
 /* Hvis siden lukkes midt i en ændring, så send den med det samme. */
-addEventListener('pagehide', () => { if (pushTimer) { clearTimeout(pushTimer); sync.now(); } });
+addEventListener('pagehide', () => { acct.flush(); if (pushTimer) { clearTimeout(pushTimer); sync.now(); } });
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

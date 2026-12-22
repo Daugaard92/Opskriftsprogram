@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Opskrifter</title>
-<meta name="claude:search" content="En personlig dansk opskriftsbog med 890 opskrifter fra nitten kogebøger (ingredienser i danske mål, sidehenvisninger) fotos med fri licens eller tegnede retter på hver opskrift og plads til egne opskrifter med egne fotos, kategorier, kost, allergener og mærker. Log ind for at gemme i din konto, slet de opskrifter du ikke vil beholde, søg og filtrer på bog og kost, skaler portioner, lav madplan og indkøbsliste. Tomatrødt hovedfelt med en dampende gryde, hvide kort med farvede kategorimotiver. Ligner en digital kogebog eller en opskriftsapp.">
+<meta name="claude:search" content="En personlig dansk opskriftsbog med 1282 opskrifter fra nitten kogebøger og seks madhjemmesider (ingredienser i danske mål, sidehenvisninger eller links) fotos med fri licens eller tegnede retter på hver opskrift og plads til egne opskrifter med egne fotos, kategorier, kost, allergener og mærker. Log ind for at gemme i din konto, slet de opskrifter du ikke vil beholde, søg og filtrer på bog og kost, skaler portioner, lav madplan og indkøbsliste. Tomatrødt hovedfelt med en dampende gryde, hvide kort med farvede kategorimotiver. Ligner en digital kogebog eller en opskriftsapp.">
 <meta name="theme-color" content="#d9412b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Opskrifter">
@@ -798,9 +798,15 @@ const BOOKS = {
   otto: { name: 'Simple', by: 'Yotam Ottolenghi' },
   rtin: { name: 'The Roasting Tin', by: 'Rukmini Iyer' },
   rtworld: { name: 'The Roasting Tin Around the World', by: 'Rukmini Iyer' },
-  sfah: { name: 'Salt, Fat, Acid, Heat', by: 'Samin Nosrat' }
+  sfah: { name: 'Salt, Fat, Acid, Heat', by: 'Samin Nosrat' },
+  vr: { name: 'Valdemarsro', by: 'valdemarsro.dk', web: true },
+  mummum: { name: 'Mummum', by: 'mummum.dk', web: true },
+  dk: { name: 'dk-kogebogen', by: 'dk-kogebogen.dk', web: true },
+  julie: { name: 'Julie Bruun', by: 'juliebruun.com', web: true },
+  bb: { name: 'Budget Bytes', by: 'budgetbytes.com', web: true },
+  ka: { name: 'King Arthur Baking', by: 'kingarthurbaking.com', web: true }
 };
-const bookLabel = (r) => { const b = BOOKS[r.book]; return b ? `${b.by}: ${b.name}${r.page ? ', s. ' + r.page : ''}` : ''; };
+const bookLabel = (r) => { const b = BOOKS[r.book]; return b ? (b.web ? b.by : `${b.by}: ${b.name}${r.page ? ', s. ' + r.page : ''}`) : ''; };
 let LIB = [], libState = 'load';
 const LIBM = new Map();
 const isLib = id => String(id).startsWith('lib-');
@@ -808,7 +814,7 @@ const stored = r => !r.lib || (r.updated || 0) > 0;
 function libRecipe(x, i) {
   const tt = +x.tt || 0, a = +x.a || 0;
   return { id: x.id, lib: true, book: x.b, page: x.p || '', chapter: x.ch || '', title: x.t, desc: '', cat: x.c || 'aften', tags: [], servings: x.s || 4, yield: x.y || '',
-    prep: a && tt ? a : 0, cook: a && tt ? Math.max(0, tt - a) : tt, diff: 0, rating: 0, fav: false, cooked: [], img: '', ings: (x.i || []).join('\n'), steps: '', notes: '', src: '',
+    prep: a && tt ? a : 0, cook: a && tt ? Math.max(0, tt - a) : tt, diff: 0, rating: 0, fav: false, cooked: [], img: '', ings: (x.i || []).join('\n'), steps: '', notes: '', src: x.u || '',
     diet: x.d || [], dietGuess: x.ds === 'gæt', main: x.m || [], created: Date.UTC(2025, 0, 1) + i, updated: 0,
     photo: x.f === 1 ? 'photos/' + x.id + '.webp' : '', photoBy: x.fb || '', photoLic: x.fl || '', photoUrl: x.fu || '' };
 }
@@ -1175,9 +1181,9 @@ function detailHTML(r) {
         ${n !== (r.servings || 4) ? `<p class="cooked">Omregnet fra ${r.servings || 4} portioner. <button class="link" id="s-reset">Nulstil</button></p>` : ''}
       </section>
       <section class="panel"><h2>Sådan gør du</h2>
-        <ol class="steps">${steps.map((s, i) => `<li class="step ${sd[i] ? 'on' : ''}" data-step="${i}"><span class="no"></span><p>${stepHTML(s, r.title)}</p></li>`).join('') || (BOOKS[r.book] ? `<p class="booknote">Fremgangsmåden står i ${esc(BOOKS[r.book].name)}${r.page ? ` på side ${esc(r.page)}` : ''}${r.chapter ? ` (kapitlet ${esc(r.chapter)})` : ''}. Tryk på blyanten øverst, hvis du vil skrive den ind med dine egne ord. Så bliver tiderne til timere.</p>` : '<p class="count">Ingen trin endnu.</p>')}</ol>
+        <ol class="steps">${steps.map((s, i) => `<li class="step ${sd[i] ? 'on' : ''}" data-step="${i}"><span class="no"></span><p>${stepHTML(s, r.title)}</p></li>`).join('') || (BOOKS[r.book] && BOOKS[r.book].web ? `<p class="booknote">Fremgangsmåden står på ${/^https:\/\//.test(src) ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(BOOKS[r.book].by)}</a>` : esc(BOOKS[r.book].by)}. Tryk på blyanten øverst, hvis du vil skrive den ind med dine egne ord. Så bliver tiderne til timere.</p>` : BOOKS[r.book] ? `<p class="booknote">Fremgangsmåden står i ${esc(BOOKS[r.book].name)}${r.page ? ` på side ${esc(r.page)}` : ''}${r.chapter ? ` (kapitlet ${esc(r.chapter)})` : ''}. Tryk på blyanten øverst, hvis du vil skrive den ind med dine egne ord. Så bliver tiderne til timere.</p>` : '<p class="count">Ingen trin endnu.</p>')}</ol>
         ${r.notes ? `<div class="notes"><h3>Noter</h3><p>${esc(r.notes)}</p></div>` : ''}
-        ${BOOKS[r.book] ? `<p class="src">${ico('book')} Fra bogen: ${esc(bookLabel(r))}</p>` : ''}
+        ${BOOKS[r.book] && !BOOKS[r.book].web ? `<p class="src">${ico('book')} Fra bogen: ${esc(bookLabel(r))}</p>` : ''}
         ${photoOf(r) ? photoCredit(r) : ''}
         ${src ? `<p class="src">${ico('link')} Kilde: ${isUrl ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(src)}</a>` : esc(src)}</p>` : ''}
         <p class="cooked" id="d-cooked">${cooked.length ? `Lavet ${cooked.length} ${cooked.length === 1 ? 'gang' : 'gange'}, senest ${fmtDate(Math.max(...cooked))}.` : 'Ikke lavet endnu.'} Tilføjet ${fmtDate(r.created || Date.now())}.</p>
@@ -1192,7 +1198,8 @@ function photoCredit(r) {
 function attrsHTML(r) {
   const al = allergensOf(r), b = BOOKS[r.book];
   const A = [
-    b && ['Fra bogen', `${esc(b.by)}: ${esc(b.name)}${r.page ? `, side ${esc(r.page)}` : ''}${r.chapter ? `<br><small>Kapitel: ${esc(r.chapter)}</small>` : ''}`],
+    b && b.web && ['Fra hjemmesiden', /^https:\/\//.test(r.src || '') ? `<a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(b.name)}</a>` : esc(b.name)],
+    b && !b.web && ['Fra bogen', `${esc(b.by)}: ${esc(b.name)}${r.page ? `, side ${esc(r.page)}` : ''}${r.chapter ? `<br><small>Kapitel: ${esc(r.chapter)}</small>` : ''}`],
     r.yield && ['Giver', esc(String(r.yield).replace(/^Giver\s+/i, ''))],
     +r.cook ? ['Tilberedning', fmtMin(r.cook)] : null,
     +r.rest ? ['Hvile- eller ventetid', fmtMin(r.rest)] : null,
@@ -1234,7 +1241,7 @@ function recipeText(r, f = 1) {
   ingLines(r).forEach(l => { if (isHead(l)) lines.push('', headText(l) + ':'); else { const p = parseIng(l); lines.push('• ' + (p.q != null ? fmtQ(p, f) + ' ' + p.name : p.raw)); } });
   lines.push('', 'SÅDAN GØR DU'); stepLines(r).forEach((s, i) => lines.push(`${i + 1}. ${s}`));
   if (r.notes) lines.push('', 'NOTER', r.notes);
-  if (BOOKS[r.book]) lines.push('', 'Fra bogen: ' + bookLabel(r));
+  if (BOOKS[r.book] && !BOOKS[r.book].web) lines.push('', 'Fra bogen: ' + bookLabel(r));
   if (r.src) lines.push('', 'Kilde: ' + r.src);
   return lines.join('\n');
 }
@@ -1496,7 +1503,7 @@ function booksHTML() {
   const rows = Object.entries(BOOKS).map(([k, b]) => { const all = LIB.filter(r => r.book === k), shown = S.recipes.filter(r => r.lib && r.book === k).length, gone = all.filter(r => S.del[r.id]).length;
     return `<div class="bookrow"><span><b>${esc(b.name)}</b><small>${esc(b.by)} · ${shown} af ${all.length} opskrifter i din kogebog</small></span>${shown ? `<button class="btn sm" data-bkshow="${k}">Vis</button><button class="btn sm danger" data-bkhide="${k}">${ico('trash')}Fjern bogen</button>` : ''}${gone ? `<button class="btn sm" data-bkback="${k}">${ico('refresh')}Hent ${gone} tilbage</button>` : ''}</div>`; }).join('');
   const gone = LIB.filter(r => S.del[r.id]).length;
-  return `<section class="box"><h2>${ico('book')}Bøgerne</h2><p>Opskrifterne fra nitten kogebøger ligger i din kogebog med ingredienser i danske mål og henvisning til siden i bogen, hvor fremgangsmåden står. Slet dem, du ikke vil have. De kommer ikke igen, før du henter dem tilbage her.</p>${rows}
+  return `<section class="box"><h2>${ico('book')}Bøgerne og hjemmesiderne</h2><p>Opskrifterne fra nitten kogebøger og seks hjemmesider ligger i din kogebog med ingredienser i danske mål og henvisning til siden i bogen eller et link til hjemmesiden, hvor fremgangsmåden står. Slet dem, du ikke vil have. De kommer ikke igen, før du henter dem tilbage her.</p>${rows}
     ${gone ? `<div class="row" style="margin-top:12px"><button class="btn" id="bk-pick">${ico('list')}Hent enkelte opskrifter tilbage (${gone} slettet)</button></div>` : ''}</section>`;
 }
 function moreHTML() {

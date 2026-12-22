@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Opskrifter</title>
-<meta name="claude:search" content="En personlig dansk opskriftsbog med 1282 opskrifter fra nitten kogebøger og seks madhjemmesider (ingredienser i danske mål, sidehenvisninger eller links) fotos med fri licens eller tegnede retter på hver opskrift og plads til egne opskrifter med egne fotos, kategorier, kost, allergener og mærker. Log ind for at gemme i din konto, slet de opskrifter du ikke vil beholde, søg og filtrer på bog og kost, skaler portioner, lav madplan og indkøbsliste. Tomatrødt hovedfelt med en dampende gryde, hvide kort med farvede kategorimotiver. Ligner en digital kogebog eller en opskriftsapp.">
+<meta name="claude:search" content="En personlig dansk opskriftsbog med 1282 opskrifter fra nitten kogebøger og seks madhjemmesider (ingredienser i danske mål, sidehenvisninger eller links) fotos med fri licens eller tegnede retter på hver opskrift og plads til egne opskrifter med egne fotos, kategorier, kost, allergener og mærker og en personlig karakter fra 1 til 10. Log ind for at gemme i din konto, slet de opskrifter du ikke vil beholde, søg og filtrer på bog og kost, skaler portioner, lav madplan og indkøbsliste. Tomatrødt hovedfelt med en tegnet gryde, bløde kort med fotos og glidende animationer. Ligner en digital kogebog eller en opskriftsapp.">
 <meta name="theme-color" content="#d9412b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Opskrifter">
@@ -420,6 +420,150 @@ dialog::backdrop{background:rgba(25,12,6,.5);backdrop-filter:blur(3px);animation
 @keyframes toastout{to{transform:translateY(20px);opacity:0}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:90}
 
+/* ===== Nyt udseende: blødere kort, varmere hovedfelt, glidende overgange og min karakter ===== */
+:root{--r:22px;--heroa:#e9492f;--herob:#c0301b;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.45,.5,1);
+  --shadow:0 1px 2px rgba(70,28,10,.05),0 12px 30px -16px rgba(70,28,10,.30);--shadow-h:0 2px 6px rgba(70,28,10,.08),0 30px 56px -22px rgba(70,28,10,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--heroa:#c63d26;--herob:#7f2111;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -16px rgba(0,0,0,.7);--shadow-h:0 2px 6px rgba(0,0,0,.35),0 30px 60px -22px rgba(0,0,0,.85)}}
+:root[data-theme=dark]{--heroa:#c63d26;--herob:#7f2111;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -16px rgba(0,0,0,.7);--shadow-h:0 2px 6px rgba(0,0,0,.35),0 30px 60px -22px rgba(0,0,0,.85)}
+::selection{background:color-mix(in srgb,var(--mus) 55%,transparent)}
+
+.top{background:var(--heroa);transition:background .3s,box-shadow .3s;view-transition-name:top}
+.top.scrolled{background:color-mix(in srgb,var(--heroa) 90%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);box-shadow:0 12px 30px -20px rgba(60,10,0,.7)}
+.brand svg{transition:transform .5s var(--spring)}
+.brand:hover svg{transform:rotate(-8deg) scale(1.08)}
+.tabs{position:relative}
+.tabpill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:999px;background:#fff;box-shadow:0 6px 16px -8px rgba(60,10,0,.6);opacity:0;pointer-events:none}
+.tabs.js .tabpill{transition:left .5s var(--spring),width .5s var(--spring),opacity .2s}
+.tab{position:relative;z-index:1;transition:color .3s,opacity .2s,background .2s}
+.tabs.js .tab[aria-current=page]{background:transparent}
+
+.hero{background:radial-gradient(90% 80% at 82% 30%,rgba(255,255,255,.14),transparent 62%),linear-gradient(155deg,var(--heroa) 0%,var(--herob) 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 1.2px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}
+.hero::after{height:40px;border-radius:40px 40px 0 0}
+.hero .wrap{padding-top:clamp(18px,3vw,40px);padding-bottom:72px;position:relative}
+.hero h1{font-size:clamp(36px,5.2vw,58px);max-width:13ch}
+.hstats{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:16px}
+.hstats>div{display:flex;flex-direction:column}
+.hstats b{font:700 clamp(26px,3vw,34px)/1 var(--serif);font-variant-numeric:tabular-nums}
+.hstats span{font-size:14px;opacity:.88;margin-top:4px}
+.hero .sub{margin-top:4px;font-size:14px}
+.search{transition:box-shadow .3s,transform .3s var(--spring)}
+.search:focus-within{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(60,10,0,.7),0 0 0 4px rgba(255,255,255,.35)}
+.scene{max-width:520px}
+.potart .bob.b5{animation-duration:5.8s;animation-delay:-2.2s}
+.hero.intro .rise{animation:rise .8s var(--ease) both;animation-delay:calc(var(--d,0) * 90ms)}
+.hero.intro .scene{animation:scenein 1s var(--spring) both .15s}
+@keyframes rise{from{opacity:0;translate:0 22px}}
+@keyframes scenein{from{opacity:0;scale:.82;translate:0 24px}}
+@media (max-width:820px){.hero h1{max-width:64%}.hstats{gap:6px 22px}.hstats b{font-size:24px}.hstats span{font-size:13px}.scene{width:230px;right:-34px;top:8px}}
+@media (max-width:480px){.scene{width:170px;right:-30px;top:14px}.hero h1{font-size:34px}}
+
+.btn{border-color:transparent;background:var(--wash);transition:transform .2s var(--spring),box-shadow .25s,background .25s,color .25s}
+.btn:hover{border-color:transparent;background:color-mix(in srgb,var(--ink) 9%,var(--wash))}
+.btn.pri{box-shadow:0 12px 22px -12px color-mix(in srgb,var(--tom) 90%,transparent)}
+.btn.pri:hover{transform:translateY(-1px);box-shadow:0 16px 26px -12px color-mix(in srgb,var(--tom) 95%,transparent)}
+.btn.light:hover{transform:translateY(-1px)}
+.btn:active,.btn.pri:active{transform:scale(.95)}
+.icb{transition:transform .2s var(--spring),background .2s}
+.icb:hover{transform:scale(1.07)}
+
+.chip{border-color:transparent;background:var(--wash);transition:background .25s,color .25s,transform .25s var(--spring)}
+.chip:hover{border-color:transparent;background:color-mix(in srgb,var(--ink) 10%,var(--wash))}
+.chip:active{transform:scale(.93)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:0 8px 16px -10px rgba(0,0,0,.6)}
+.chip .sw{transition:transform .3s var(--spring)}
+.chip:hover .sw{transform:rotate(45deg) scale(1.15)}
+.sel{border-color:transparent;background-color:var(--wash)}
+
+.grid{gap:22px}
+.card{border:0;box-shadow:var(--shadow);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-7px);box-shadow:var(--shadow-h)}
+.card:active{transform:translateY(-2px) scale(.985)}
+.media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.32) 50%,transparent 62%);transform:translateX(-130%)}
+.card:hover .media::after{transform:translateX(130%);transition:transform 1s var(--ease)}
+.media img{transition:transform .8s var(--ease),opacity .4s}
+.card:hover .media img,.card:hover .art svg{transform:scale(1.07)}
+.badge{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 12px -6px rgba(0,0,0,.35)}
+.fav{background:rgba(255,255,255,.88);box-shadow:0 4px 12px -6px rgba(0,0,0,.35)}
+.myscore{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:baseline;gap:1px;background:linear-gradient(135deg,var(--tom),var(--tom-deep));color:#fff;border-radius:999px;padding:5px 11px 5px 10px;font:800 16px/1 var(--sans);box-shadow:0 8px 18px -8px rgba(110,20,0,.8);animation:popin .5s var(--spring) both .2s}
+.myscore small{font-size:11px;opacity:.8;font-weight:700}
+@keyframes popin{from{opacity:0;scale:.4}}
+.cbody{padding:14px 16px 16px}
+.cbody h3{transition:color .25s}
+.card:hover .cbody h3{color:var(--tom)}
+.tag{background:color-mix(in srgb,var(--mus) 20%,var(--wash));color:color-mix(in srgb,var(--ink) 75%,var(--mus))}
+@media (max-width:560px){.grid{gap:12px}.cbody{padding:10px 11px 12px}.myscore{left:7px;bottom:7px;font-size:14px;padding:4px 9px}}
+
+.panel,.box,.day,.aisle,.attrs>div,.pk{border-color:transparent}
+.panel,.box,.day,.aisle{box-shadow:var(--shadow);border-radius:24px}
+.box.hl{background:linear-gradient(150deg,var(--heroa),var(--herob))}
+.facts{border:0;border-radius:22px;box-shadow:var(--shadow-h)}
+.facts>div{border-color:var(--line)}
+.attrs>div{border-radius:16px;transition:transform .3s var(--spring)}
+.attrs>div:hover{transform:translateY(-2px)}
+.ing,.step{transition:background .2s,opacity .3s,transform .25s var(--spring)}
+.ing:active,.step:active{transform:scale(.98)}
+.step .no{box-shadow:0 6px 14px -8px var(--tom)}
+
+.dhero{background:radial-gradient(80% 90% at 80% 40%,rgba(255,255,255,.12),transparent 60%),var(--c)}
+.dhero .blur{position:absolute;inset:0;overflow:hidden}
+.dhero .blur img{width:100%;height:100%;object-fit:cover;filter:blur(36px) saturate(1.4) brightness(.85);transform:scale(1.3)}
+.dhero .blur::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#140a06) 0%,color-mix(in srgb,var(--c) 45%,transparent) 55%,rgba(0,0,0,.05)),linear-gradient(0deg,rgba(0,0,0,.35),transparent 50%)}
+.dhero .pic.lib{border-width:7px;border-radius:24px;box-shadow:0 30px 60px -18px rgba(0,0,0,.55);animation:framein .9s var(--spring) both .1s;transition:scale .5s var(--spring)}
+.dhero .pic.lib:hover{scale:1.03}
+@keyframes framein{from{opacity:0;scale:.82}}
+.dhero h1{animation:rise .7s var(--ease) both .05s}
+.dhero .kick{animation:rise .6s var(--ease) both;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dhero .lead{animation:rise .7s var(--ease) both .12s}
+.dhero .icb{box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+
+.mine{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 28px;align-items:start;margin-top:18px;padding:22px clamp(18px,3vw,28px);border-radius:24px;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--mus) 22%,var(--paper)),var(--paper) 55%);box-shadow:var(--shadow);animation:rise .7s var(--ease) both .15s}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .bg{stroke:color-mix(in srgb,var(--ink) 9%,transparent)}
+.ring .fg{stroke:url(#mg);stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0));transition:stroke-dashoffset .9s var(--spring)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .num b{font:700 44px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--tom)}
+.ring .num b.tick{animation:tick .5s var(--spring)}
+.ring .num span{font-size:13px;color:var(--muted);font-weight:650}
+@keyframes tick{40%{scale:1.2}}
+.mbody{display:flex;flex-direction:column;gap:14px}
+.mhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.mhead h2{font:700 25px/1.15 var(--serif)}
+.mhead p{color:var(--muted);font-size:15px}
+.ten{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:560px}
+.ten button{min-height:44px;border:0;border-radius:13px;background:color-mix(in srgb,var(--ink) 7%,var(--paper));font:800 16px var(--sans);color:var(--muted);transition:background .3s,color .3s,transform .25s var(--spring),box-shadow .3s}
+.ten button:hover{transform:translateY(-3px);color:var(--ink)}
+.ten button.on{background:color-mix(in srgb,var(--tom) calc(var(--k) * 10%),var(--mus));color:#fff;box-shadow:0 8px 16px -10px var(--tom)}
+.ten button[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--tom)}
+.ten button.hit{animation:hop .5s var(--spring) both;animation-delay:calc(var(--k) * 28ms)}
+@keyframes hop{40%{transform:translateY(-8px) scale(1.12)}}
+.msubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 28px}
+.msub{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:4px 0;border-top:1px dashed var(--line)}
+.msub>span:first-child{font-weight:650;font-size:15px}
+.pips{display:inline-flex}
+.pips button{width:34px;height:40px;border:0;background:none;padding:0;display:grid;place-items:center}
+.pips i{width:16px;height:16px;border-radius:50%;background:color-mix(in srgb,var(--ink) 13%,transparent);transition:background .25s,transform .25s var(--spring)}
+.pips button:hover i{transform:scale(1.25)}
+.pips button.on i{background:var(--olive)}
+.pips button.hit i{animation:pip .45s var(--spring)}
+@keyframes pip{40%{transform:scale(1.6)}}
+.msub .seg button{min-height:36px;padding:6px 12px;font-size:14px}
+.mnote textarea{min-height:52px;background:color-mix(in srgb,var(--paper) 70%,transparent)}
+@media (max-width:620px){.mine{grid-template-columns:1fr;justify-items:stretch}.ring{width:104px;height:104px;justify-self:center}.ring .num b{font-size:36px}.ten{gap:4px}.ten button{border-radius:10px;font-size:14px}.mhead{justify-content:center;text-align:center}}
+
+@media (max-width:820px){
+  .bnav{left:10px;right:10px;bottom:calc(8px + var(--safe-b));padding:6px;border:0;border-radius:24px;background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 16px 36px -14px rgba(40,15,5,.5);view-transition-name:bnav}
+  .bnav button{border-radius:18px;transition:background .3s,color .3s}
+  .bnav button[aria-current=page]{background:color-mix(in srgb,var(--tom) 13%,transparent)}
+  main{padding-bottom:calc(96px + var(--safe-b))}
+}
+.dhero .vt{view-transition-name:dish}
+::view-transition-group(dish){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+.vting .card,.vting .view{animation:none}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 
 /* Udskrift: kun opskriften */
@@ -501,6 +645,7 @@ dialog::backdrop{background:rgba(25,12,6,.5);backdrop-filter:blur(3px);animation
       <span>Opskrifter</span>
     </button>
     <nav class="tabs" aria-label="Hovedmenu">
+      <span class="tabpill" aria-hidden="true"></span>
       <button class="tab" data-go="opskrifter"><svg class="ico"><use href="#i-book"/></svg>Opskrifter</button>
       <button class="tab" data-go="madplan"><svg class="ico"><use href="#i-cal"/></svg>Madplan</button>
       <button class="tab" data-go="indkob"><svg class="ico"><use href="#i-cart"/></svg>Indkøb <span class="n" data-shopn hidden></span></button>
@@ -982,9 +1127,32 @@ function parseHash() {
   return { v: ['madplan', 'indkob', 'mere'].includes(h) ? h : 'opskrifter', id: '' };
 }
 function go(name) { if (location.hash.slice(1) === name) render(); else location.hash = name; }
-addEventListener('hashchange', () => { route = parseHash(); render(true); });
+/* Skift mellem visninger med en glidende overgang, hvor kortets billede flyder op i opskriftens top og tilbage igen. */
+let heroIntro = true, counted = false;
+/* Tegner siden igen uden at gentage indgangsanimationerne, fx når bøgerne eller fotopakkerne er hentet. */
+function softRender() {
+  render(); $$('#main .card, #main .view, #main .rise, #main .scene, #main .dhero .pic, #main .dhero h1, #main .dhero .kick, #main .mine').forEach(e => e.style.animation = 'none');
+}
+addEventListener('hashchange', () => {
+  const prev = route, next = parseHash();
+  const run = () => { route = next; render(true); if (prev.v === 'opskrift' && next.v === 'opskrifter') { const c = document.querySelector(`[data-card="${CSS.escape(prev.id)}"] .media`); if (c) c.style.viewTransitionName = 'dish'; } };
+  if (!document.startViewTransition || still() || document.hidden) { run(); return; }
+  if (next.v === 'opskrift') { const c = document.querySelector(`[data-card="${CSS.escape(next.id)}"] .media`); if (c) c.style.viewTransitionName = 'dish'; }
+  document.documentElement.classList.add('vting');
+  const vt = document.startViewTransition(run);
+  vt.finished.finally(() => { document.documentElement.classList.remove('vting'); $$('.media').forEach(el => el.style.viewTransitionName = ''); });
+});
 document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); } });
 
+/* Den hvide pille i topmenuen glider hen til den side, man er på. */
+function movePill() {
+  const nav = $('.tabs'), pill = $('.tabpill'); if (!nav || !pill) return;
+  const cur = $('.tab[aria-current=page]', nav); if (!cur || !cur.offsetWidth) { pill.style.opacity = 0; return; }
+  pill.style.opacity = 1; pill.style.left = cur.offsetLeft + 'px'; pill.style.width = cur.offsetWidth + 'px';
+  if (!nav.classList.contains('js')) requestAnimationFrame(() => nav.classList.add('js'));
+}
+addEventListener('resize', movePill);
+addEventListener('scroll', () => { const t = $('.top'); if (t) t.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
 function render(scrollTop) {
   route = parseHash(); const m = $('#main');
   const cur = route.v === 'opskrift' ? 'opskrifter' : route.v;
@@ -994,7 +1162,9 @@ function render(scrollTop) {
   else if (route.v === 'indkob') m.innerHTML = shopHTML();
   else if (route.v === 'mere') m.innerHTML = moreHTML();
   else { m.innerHTML = listHTML(); }
-  hydrate(m); badge();
+  hydrate(m); badge(); movePill();
+  heroIntro = false;
+  if (route.v === 'opskrifter' && !counted && libState !== 'load') { counted = true; $$('.hstats [data-cnt]', m).forEach(el => countUp(el, 0, +el.dataset.cnt)); }
   document.title = route.v === 'opskrift' ? (byId(route.id) || {}).title + ' · Opskrifter' : 'Opskrifter';
   if (scrollTop) scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
 }
@@ -1010,6 +1180,7 @@ function filtered() {
     if (ui.cat && r.cat !== ui.cat) return false;
     if (ui.tag && !(r.tags || []).includes(ui.tag)) return false;
     if (ui.quick === 'fav' && !r.fav) return false;
+    if (ui.quick === 'top' && myScore(r) < 8) return false;
     if (ui.quick === 'fast' && !(totalMin(r) > 0 && totalMin(r) <= 30)) return false;
     if (ui.quick === 'new' && (r.cooked || []).length) return false;
     if (ui.book === 'egne' ? r.book && BOOKS[r.book] : ui.book && r.book !== ui.book) return false;
@@ -1019,17 +1190,18 @@ function filtered() {
   });
   const by = {
     new: (a, b) => (b.created || 0) - (a.created || 0), az: (a, b) => a.title.localeCompare(b.title, 'da'), time: (a, b) => (totalMin(a) || 999) - (totalMin(b) || 999),
-    rating: (a, b) => (b.rating || 0) - (a.rating || 0) || a.title.localeCompare(b.title, 'da'), cooked: (a, b) => (b.cooked || []).length - (a.cooked || []).length,
+    rating: (a, b) => (b.rating || 0) - (a.rating || 0) || a.title.localeCompare(b.title, 'da'), mine: (a, b) => myScore(b) - myScore(a) || (b.rating || 0) - (a.rating || 0) || a.title.localeCompare(b.title, 'da'), cooked: (a, b) => (b.cooked || []).length - (a.cooked || []).length,
     recent: (a, b) => (Math.max(0, ...(b.cooked || [])) - Math.max(0, ...(a.cooked || [])))
   };
   return list.sort(by[ui.sort] || by.new);
 }
+const myScore = r => (r.my && +r.my.s) || 0;
 const starsHTML = n => `<span class="stars" aria-label="${n} af 5 stjerner">${[1, 2, 3, 4, 5].map(i => ico('star', i > n ? 'off' : '')).join('')}</span>`;
 function cardHTML(r, i) {
   const c = catOf(r.cat), t = totalMin(r);
   const sel = ui.sel && ui.sel.has(r.id), b = BOOKS[r.book];
   return `<article class="card ${sel ? 'sel' : ''}" data-card="${esc(r.id)}" style="--i:${Math.min(i % 48, 16)};--c:${colOf(c)}">
-    <div class="media">${r.img ? `<img data-img="${esc(r.img)}" alt="">` : photoOf(r) ? photoImg(r) : artHTML(r)}<span class="badge"><span class="sw"></span>${esc(c.name)}</span></div>
+    <div class="media">${r.img ? `<img data-img="${esc(r.img)}" alt="">` : photoOf(r) ? photoImg(r) : artHTML(r)}<span class="badge"><span class="sw"></span>${esc(c.name)}</span>${myScore(r) ? `<span class="myscore" title="Min karakter">${myScore(r)}<small>/10</small></span>` : ''}</div>
     <button class="open" data-open="${esc(r.id)}" aria-label="Åbn ${esc(r.title)}"></button>
     <button class="fav" data-fav="${esc(r.id)}" aria-pressed="${!!r.fav}" aria-label="Favorit">${ico('heart')}</button>${ui.sel ? `<span class="ck" aria-hidden="true">${ico('check')}</span>` : ''}
     <div class="cbody"><h3>${esc(r.title)}</h3>
@@ -1038,31 +1210,54 @@ function cardHTML(r, i) {
       ${b ? `<span class="cbook">${esc(b.by)}${r.page ? ', s. ' + esc(r.page) : ''}</span>` : ''}
     </div></article>`;
 }
-const POT = `<svg class="potart" viewBox="0 0 360 260" aria-hidden="true">
-  <g><path class="st" d="M140 96c-14-18 14-28 0-50"/><path class="st" d="M180 90c-14-18 14-28 0-50"/><path class="st" d="M220 96c-14-18 14-28 0-50"/></g>
-  <g class="lid"><rect x="64" y="104" width="232" height="18" rx="9" fill="#f2b134"/><rect x="162" y="88" width="36" height="20" rx="8" fill="#f2b134"/></g>
-  <path d="M78 126h204v58a50 50 0 0 1-50 50H128a50 50 0 0 1-50-50z" fill="#2a1e1a"/><path d="M98 150h164" stroke="#fff" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"/>
-  <rect x="40" y="140" width="44" height="16" rx="8" fill="#2a1e1a"/><rect x="276" y="140" width="44" height="16" rx="8" fill="#2a1e1a"/>
-  <g class="bob"><circle cx="34" cy="62" r="20" fill="#f2b134"/><circle cx="34" cy="62" r="13" fill="#ffd97a"/><path d="M34 49v26M21 62h26M25 53l18 18M43 53 25 71" stroke="#f2b134" stroke-width="2"/></g>
-  <g class="bob b2"><path d="M318 40c-22 6-30 26-22 44 20-4 30-22 22-44z" fill="#8fc65a"/><path d="M300 80c4-12 10-22 18-36" stroke="#4f6b2b" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-  <g class="bob b3"><ellipse cx="320" cy="214" rx="18" ry="22" fill="#fff6ea"/><path d="M320 192c-4 12-4 32 0 44M310 196c-6 10-6 28 0 36" stroke="#e7d6c0" stroke-width="2.5" fill="none"/><path d="M320 192c0-8 4-12 8-14" stroke="#8fc65a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-  <g class="bob b4"><path d="M30 196 60 168l8 8-30 30c-4 3-11-3-8-10z" fill="#ff9a3c"/><path d="M62 170c0-8 3-14 10-16-1 7-4 12-8 15M66 174c6-2 12-1 15 4-6 2-11 1-14-3" fill="#8fc65a"/></g>
+const POT = `<svg class="potart scene" viewBox="0 0 520 400" aria-hidden="true">
+  <defs>
+    <linearGradient id="h-pot" x1="0" x2="1"><stop offset="0" stop-color="#4d3b33"/><stop offset=".5" stop-color="#2a1f1b"/><stop offset="1" stop-color="#1b1310"/></linearGradient>
+    <linearGradient id="h-lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd877"/><stop offset="1" stop-color="#e59e1c"/></linearGradient>
+    <linearGradient id="h-board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6ad74"/><stop offset="1" stop-color="#cb8b51"/></linearGradient>
+    <linearGradient id="h-tom" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7457"/><stop offset="1" stop-color="#c02a16"/></linearGradient>
+    <radialGradient id="h-glow"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="270" cy="190" r="210" fill="url(#h-glow)"/>
+  <circle cx="270" cy="200" r="150" fill="#fff" opacity=".06"/>
+  <ellipse cx="270" cy="368" rx="236" ry="22" fill="#3a0d03" opacity=".22"/>
+  <rect x="44" y="316" width="452" height="46" rx="23" fill="#a2652f"/>
+  <rect x="44" y="296" width="452" height="46" rx="23" fill="url(#h-board)"/>
+  <path d="M86 312h140M262 324h150M120 330h80" stroke="#b9773e" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <circle cx="468" cy="319" r="8" fill="#a2652f"/>
+  <ellipse cx="252" cy="312" rx="146" ry="13" fill="#3a0d03" opacity=".28"/>
+  <rect x="84" y="190" width="58" height="22" rx="11" fill="#3a2c26"/><rect x="362" y="190" width="58" height="22" rx="11" fill="#1b1310"/>
+  <rect x="312" y="56" width="13" height="150" rx="6.5" fill="#d9a066" transform="rotate(24 318 131)"/><ellipse cx="355" cy="48" rx="15" ry="22" fill="#d9a066" transform="rotate(24 355 48)"/>
+  <path d="M122 176h260v72a64 64 0 0 1-64 64H186a64 64 0 0 1-64-64z" fill="url(#h-pot)"/>
+  <path d="M318 176h64v72a64 64 0 0 1-64 64h-22c34-24 22-90 22-136z" fill="#000" opacity=".22"/>
+  <path d="M142 198v46c0 24 10 40 28 50" stroke="#fff" stroke-opacity=".16" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <rect x="114" y="168" width="276" height="18" rx="9" fill="#3d2e28"/>
+  <g class="lid"><path d="M118 172c0-30 60-52 134-52s134 22 134 52z" fill="url(#h-lid)"/><path d="M156 148c28-13 62-19 96-19" stroke="#fff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="230" y="102" width="44" height="24" rx="12" fill="#e59e1c"/><rect x="238" y="105" width="20" height="6" rx="3" fill="#fff" opacity=".55"/></g>
+  <g><path class="st" d="M206 104c-16-20 16-32 0-56"/><path class="st" d="M252 92c-16-20 16-32 0-56"/><path class="st" d="M298 104c-16-20 16-32 0-56"/></g>
+  <ellipse cx="424" cy="318" rx="30" ry="6" fill="#3a0d03" opacity=".25"/>
+  <g class="bob b5"><circle cx="424" cy="282" r="34" fill="url(#h-tom)"/><path d="M424 253l6 8 10-3-6 8 8 6-10 1-8 7-8-7-10-1 8-6-6-8 10 3z" fill="#4d9a3f"/><ellipse cx="409" cy="270" rx="10" ry="6" fill="#fff" opacity=".38" transform="rotate(-35 409 270)"/></g>
+  <ellipse cx="86" cy="316" rx="24" ry="5" fill="#3a0d03" opacity=".22"/>
+  <g class="bob b3"><path d="M86 308c-22 0-30-22-20-38 6-10 14-14 20-24 6 10 14 14 20 24 10 16 2 38-20 38z" fill="#fff7ec"/><path d="M86 248v58M74 270c-4 12-2 26 6 34M98 270c4 12 2 26-6 34" stroke="#e6d3bb" stroke-width="2.5" fill="none"/><path d="M86 248c0-8 3-12 7-14" stroke="#8cc35a" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+  <g class="bob b2"><path d="M452 70c-34 4-52 32-44 62 32-2 50-30 44-62z" fill="#5aa847"/><path d="M410 130c10-18 22-34 40-56" stroke="#2f6b2a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <g class="bob"><circle cx="92" cy="92" r="30" fill="#ffd24a"/><circle cx="92" cy="92" r="22" fill="#fff1a8"/><path d="M92 70v44M70 92h44M76 76l32 32M108 76 76 108" stroke="#ffd24a" stroke-width="3"/></g>
+  <g class="bob b4"><path d="M492 196c-6 30-30 52-62 56 6-6 34-22 48-58z" fill="#e5432d"/><path d="M478 194c4-6 10-10 18-8-2 4-6 6-10 8" fill="#4d9a3f"/></g>
 </svg>`;
 function listHTML() {
   const list = filtered(), all = S.recipes, favs = all.filter(r => r.fav).length;
   const cats = S.cats.list.map(c => ({ c, n: all.filter(r => r.cat === c.id).length })).filter(x => x.n || ui.cat === x.c.id);
   const tc = {}; all.forEach(r => (r.tags || []).forEach(t => tc[t] = (tc[t] || 0) + 1));
   const tags = Object.keys(tc).sort((a, b) => tc[b] - tc[a]).slice(0, 16).concat(ui.tag && !tc[ui.tag] ? [ui.tag] : []).sort((a, b) => a.localeCompare(b, 'da'));
-  const samples = all.filter(r => r.sample).length;
-  const quick = [['fav', 'Favoritter'], ['fast', 'Højst 30 min'], ['new', 'Ikke prøvet endnu']];
+  const samples = all.filter(r => r.sample).length, rated = all.filter(myScore).length;
+  const quick = [['fav', 'Favoritter'], ['top', 'Min top (8+)'], ['fast', 'Højst 30 min'], ['new', 'Ikke prøvet endnu']];
   const books = Object.entries(BOOKS).map(([k, b]) => ({ k, b, n: all.filter(r => r.book === k).length })).filter(x => x.n || ui.book === x.k);
   const own = all.filter(r => !BOOKS[r.book]).length;
   const diets = [['vegetar', 'Vegetar'], ['vegansk', 'Vegansk'], ['glutenfri', 'Glutenfri'], ['mælkefri', 'Mælkefri']];
   return `<div class="view">
-  <section class="hero"><div class="wrap">
-    <div><h1>Opskrifter</h1><p class="sub">${all.length} ${all.length === 1 ? 'opskrift' : 'opskrifter'}${favs ? ` · ${favs} ${favs === 1 ? 'favorit' : 'favoritter'}` : ''}${libState === 'load' ? ' · henter bøgerne …' : ''}</p>
-      <label class="search"><svg class="ico"><use href="#i-search"/></svg><span class="vh">Søg</span><input id="q" type="search" placeholder="Søg i navn, ingredienser og mærker" value="${esc(ui.q)}" autocomplete="off" enterkeyhint="search"></label>
-      <div class="acts"><button class="btn light" id="new">${ico('plus')}Ny opskrift</button><button class="btn ghostw" id="rand">${ico('dice')}Hvad skal vi have?</button></div>
+  <section class="hero ${heroIntro ? 'intro' : ''}"><div class="wrap">
+    <div><h1 class="rise">Hvad skal vi lave i dag?</h1>
+      <div class="hstats rise" style="--d:1"><div><b data-cnt="${all.length}">${all.length}</b><span class="sub">${all.length === 1 ? 'opskrift' : 'opskrifter'}${libState === 'load' ? ' · henter bøgerne …' : ''}</span></div><div><b data-cnt="${favs}">${favs}</b><span>${favs === 1 ? 'favorit' : 'favoritter'}</span></div><div><b data-cnt="${rated}">${rated}</b><span>med min karakter</span></div></div>
+      <label class="search rise" style="--d:2"><svg class="ico"><use href="#i-search"/></svg><span class="vh">Søg</span><input id="q" type="search" placeholder="Søg i navn, ingredienser og mærker" value="${esc(ui.q)}" autocomplete="off" enterkeyhint="search"></label>
+      <div class="acts rise" style="--d:3"><button class="btn light" id="new">${ico('plus')}Ny opskrift</button><button class="btn ghostw" id="rand">${ico('dice')}Hvad skal vi have?</button></div>
     </div>${POT}
   </div></section>
   <div class="wrap">
@@ -1070,9 +1265,9 @@ function listHTML() {
       <div class="chips" role="group" aria-label="Kategorier"><button class="chip" data-cat="" aria-pressed="${!ui.cat}">Alle <span class="c">${all.length}</span></button>${cats.map(({ c, n }) => `<button class="chip" data-cat="${esc(c.id)}" aria-pressed="${ui.cat === c.id}" style="--c:${colOf(c)}"><span class="sw"></span>${esc(c.name)} <span class="c">${n}</span></button>`).join('')}</div>
       ${books.length ? `<div class="chips" role="group" aria-label="Bøger"><button class="chip sm" data-book="" aria-pressed="${!ui.book}">${ico('book')}Alle bøger</button>${books.map(({ k, b, n }) => `<button class="chip sm" data-book="${k}" aria-pressed="${ui.book === k}">${esc(b.by)} <span class="c">${n}</span></button>`).join('')}${own ? `<button class="chip sm" data-book="egne" aria-pressed="${ui.book === 'egne'}">Egne opskrifter <span class="c">${own}</span></button>` : ''}</div>` : ''}
       <div class="ftools">
-        <div class="chips" role="group" aria-label="Hurtige filtre" style="flex:1">${quick.map(([k, l]) => `<button class="chip sm" data-quick="${k}" aria-pressed="${ui.quick === k}">${k === 'fav' ? ico('heart') : k === 'fast' ? ico('clock') : ico('flame')}${l}</button>`).join('')}${diets.map(([k, l]) => `<button class="chip sm" data-diet="${k}" aria-pressed="${ui.diet === k}">${ico('leaf')}${l}</button>`).join('')}${tags.map(t => `<button class="chip sm" data-tag="${esc(t)}" aria-pressed="${ui.tag === t}">#${esc(t)}</button>`).join('')}</div>
+        <div class="chips" role="group" aria-label="Hurtige filtre" style="flex:1">${quick.map(([k, l]) => `<button class="chip sm" data-quick="${k}" aria-pressed="${ui.quick === k}">${k === 'fav' ? ico('heart') : k === 'top' ? ico('star') : k === 'fast' ? ico('clock') : ico('flame')}${l}</button>`).join('')}${diets.map(([k, l]) => `<button class="chip sm" data-diet="${k}" aria-pressed="${ui.diet === k}">${ico('leaf')}${l}</button>`).join('')}${tags.map(t => `<button class="chip sm" data-tag="${esc(t)}" aria-pressed="${ui.tag === t}">#${esc(t)}</button>`).join('')}</div>
         <button class="btn sm" id="selmode" aria-pressed="${!!ui.sel}">${ico('check')}${ui.sel ? 'Færdig' : 'Vælg flere'}</button>
-        <label class="row"><span class="vh">Sortér</span><select class="sel" id="sort">${[['new', 'Nyeste først'], ['az', 'A–Å'], ['time', 'Hurtigst først'], ['rating', 'Bedst bedømt'], ['cooked', 'Oftest lavet'], ['recent', 'Senest lavet']].map(([k, l]) => `<option value="${k}" ${ui.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label class="row"><span class="vh">Sortér</span><select class="sel" id="sort">${[['new', 'Nyeste først'], ['az', 'A–Å'], ['time', 'Hurtigst først'], ['mine', 'Min karakter'], ['rating', 'Flest stjerner'], ['cooked', 'Oftest lavet'], ['recent', 'Senest lavet']].map(([k, l]) => `<option value="${k}" ${ui.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       </div>
       ${samples && samples === all.length ? `<div class="note"><span style="flex:1"><b>Her er ${samples} eksempler, så du kan se, hvordan det virker.</b> Fjern dem, når du har lagt dine egne ind.</span><button class="btn sm" id="rmsamples">Fjern eksemplerne</button></div>` : ''}
     </div>
@@ -1094,7 +1289,7 @@ function refreshGrid() {
   g.innerHTML = list.slice(0, ui.limit).map(cardHTML).join(''); hydrate(g);
   const mb = $('#moreb'); if (mb) mb.innerHTML = moreBtn(list); const sb = $('#selbar'); if (sb) sb.innerHTML = selbarHTML(list);
 }
-addEventListener('claude:export', (e) => { if (route.v !== 'opskrifter') return; try { e.detail.setRows('#grid', filtered().map(r => ({ Navn: r.title, Kategori: catOf(r.cat).name, Bog: bookLabel(r), Tid: fmtMin(totalMin(r)), Portioner: String(r.servings || ''), Kost: (r.diet || []).join(', '), Ingredienser: ingLines(r).join('; '), Favorit: r.fav ? 'ja' : '' }))); } catch (err) { /* ingen eksport */ } });
+addEventListener('claude:export', (e) => { if (route.v !== 'opskrifter') return; try { e.detail.setRows('#grid', filtered().map(r => ({ Navn: r.title, Kategori: catOf(r.cat).name, Bog: bookLabel(r), Tid: fmtMin(totalMin(r)), Portioner: String(r.servings || ''), Kost: (r.diet || []).join(', '), Ingredienser: ingLines(r).join('; '), Favorit: r.fav ? 'ja' : '', 'Min karakter': myScore(r) ? myScore(r) + '/10' : '', 'Laver igen': (r.my && r.my.igen) || '', 'Min kommentar': (r.my && r.my.note) || '' }))); } catch (err) { /* ingen eksport */ } });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'q') { ui.q = e.target.value; ui.limit = 48; refreshGrid(); }
 });
@@ -1156,7 +1351,7 @@ function detailHTML(r) {
   const steps = stepLines(r);
   const src = String(r.src || '').trim(), isUrl = /^https?:\/\//i.test(src);
   return `<div class="view" style="--c:${colOf(c)}">
-  <section class="dhero" style="--c:${colOf(c)}">${r.img ? `<div class="pic"><img data-img="${esc(r.img)}" alt=""></div>` : photoOf(r) ? `<div class="pic lib">${photoImg(r)}</div>` : artHTML(r)}
+  <section class="dhero ${photoOf(r) ? 'hasph' : ''}" style="--c:${colOf(c)}">${r.img ? `<div class="pic vt"><img data-img="${esc(r.img)}" alt=""></div>` : photoOf(r) ? `<div class="blur" aria-hidden="true">${photoImg(r)}</div><div class="pic lib vt">${photoImg(r)}</div>` : artHTML(r, 'art vt')}
     <div class="wrap"><div class="bar"><button class="icb" data-go="opskrifter" aria-label="Tilbage">${ico('left')}</button><div class="row"><button class="icb fav" data-fav="${esc(r.id)}" aria-pressed="${!!r.fav}" style="position:static" aria-label="Favorit">${ico('heart')}</button><button class="icb" id="d-edit" aria-label="Rediger">${ico('edit')}</button><button class="icb" id="d-del" aria-label="Slet opskriften">${ico('trash')}</button></div></div>
       <div><span class="kick"><span class="sw"></span>${esc(c.name)}${(r.tags || []).length ? ' · ' + r.tags.map(esc).join(', ') : ''}${BOOKS[r.book] ? ' · ' + esc(BOOKS[r.book].by) : ''}</span><h1>${esc(r.title)}</h1>${r.desc ? `<p class="lead">${esc(r.desc)}</p>` : ''}</div>
     </div></section>
@@ -1165,8 +1360,9 @@ function detailHTML(r) {
       <div><span class="k">${ico('clock')}Tid i alt</span><span class="v">${fmtMin(totalMin(r))}</span></div>
       <div><span class="k">${ico('edit')}Forberedelse</span><span class="v">${fmtMin(r.prep)}</span></div>
       <div><span class="k">${ico('flame')}Sværhed</span><span class="v">${['–', 'Nem', 'Mellem', 'Udfordrende'][r.diff || 0]}</span></div>
-      <div><span class="k">${ico('star')}Din bedømmelse</span><span class="rate" role="group" aria-label="Bedømmelse">${[1, 2, 3, 4, 5].map(i => `<button data-rate="${i}" class="${i <= (r.rating || 0) ? 'on' : ''}" aria-label="${i} stjerner">${ico('star')}</button>`).join('')}</span></div>
+      <div><span class="k">${ico('star')}Stjerner</span><span class="rate" role="group" aria-label="Stjerner">${[1, 2, 3, 4, 5].map(i => `<button data-rate="${i}" class="${i <= (r.rating || 0) ? 'on' : ''}" aria-label="${i} stjerner">${ico('star')}</button>`).join('')}</span></div>
     </div>
+    ${mineHTML(r)}
     ${attrsHTML(r)}
     <div class="dacts">
       ${steps.length ? `<button class="btn pri" id="d-cook">${ico('play')}Start madlavning</button>` : ''}
@@ -1190,6 +1386,52 @@ function detailHTML(r) {
       </section>
     </div>
   </div></div>`;
+}
+/* Min karakter: personlig karakter fra 1 til 10, delkarakterer, "laver den igen" og en kommentar. Gemmes på opskriften i r.my. */
+const SUBS = [['smag', 'Smag'], ['nem', 'Nem at lave'], ['fam', 'Familien kan lide den']];
+const IGEN = [['ja', 'Ja'], ['måske', 'Måske'], ['nej', 'Nej']];
+const scoreWord = n => ['', 'Ikke igen', 'Skuffende', 'Svag', 'Under middel', 'Okay', 'Fin', 'God', 'Rigtig god', 'Fremragende', 'Perfekt'][n] || '';
+const mineHint = my => my.s ? `${scoreWord(my.s)}. Givet ${fmtDate(my.t || Date.now())}.` : 'Giv retten din egen karakter fra 1 til 10. Den vises på kortet, og du kan sortere og filtrere efter den.';
+function mineHTML(r) {
+  const my = r.my || {}, s = +my.s || 0;
+  return `<section class="mine" id="mine" style="--p:${s * 10}" aria-labelledby="mine-h">
+    <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--mus)"/><stop offset="1" stop-color="var(--tom)"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" pathLength="100"/></svg><div class="num"><b id="my-n">${s || '–'}</b><span>af 10</span></div></div>
+    <div class="mbody">
+      <div class="mhead"><h2 id="mine-h">Min karakter</h2><p id="my-hint">${esc(mineHint(my))}</p></div>
+      <div class="ten" role="group" aria-label="Min karakter fra 1 til 10">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => `<button type="button" data-my="${i}" style="--k:${i}" class="${i <= s ? 'on' : ''}" aria-pressed="${i === s}" aria-label="${i} af 10">${i}</button>`).join('')}</div>
+      <div class="msubs">
+        ${SUBS.map(([k, l]) => `<div class="msub"><span>${l}</span><span class="pips" role="group" aria-label="${l}">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-sub="${k}" data-v="${i}" class="${i <= (+my[k] || 0) ? 'on' : ''}" aria-pressed="${i === +my[k]}" aria-label="${l}: ${i} af 5"><i></i></button>`).join('')}</span></div>`).join('')}
+        <div class="msub"><span>Laver den igen</span><span class="seg" role="group" aria-label="Laver den igen">${IGEN.map(([k, l]) => `<button type="button" data-igen="${k}" aria-pressed="${my.igen === k}">${l}</button>`).join('')}</span></div>
+      </div>
+      <label class="mnote"><span class="vh">Min kommentar</span><textarea class="inp" id="my-note" rows="2" placeholder="Min kommentar, fx mere chili næste gang">${esc(my.note || '')}</textarea></label>
+    </div></section>`;
+}
+function bindMine(r, m) {
+  const sec = $('#mine', m); if (!sec) return;
+  const my = () => (r.my = r.my || {});
+  const save = () => { my().t = Date.now(); touch(r); commit(); $('#my-hint', sec).textContent = mineHint(r.my); };
+  const paint = () => { const s = +my().s || 0; sec.style.setProperty('--p', s * 10); $$('[data-my]', sec).forEach(b => { const v = +b.dataset.my; b.classList.toggle('on', v <= s); b.setAttribute('aria-pressed', v === s); }); };
+  $$('[data-my]', sec).forEach(b => b.onclick = (e) => {
+    const v = +b.dataset.my, from = +my().s || 0; my().s = from === v ? 0 : v; save(); paint();
+    $$('[data-my]', sec).forEach(x => { x.classList.remove('hit'); if (+x.dataset.my <= my().s) { void x.offsetWidth; x.classList.add('hit'); } });
+    countUp($('#my-n', sec), from, my().s, '–');
+    if (my().s === 10) confetti(e.clientX, e.clientY); else if (my().s >= 8) burst(e.clientX, e.clientY, 12);
+  });
+  $$('[data-sub]', sec).forEach(b => b.onclick = () => {
+    const k = b.dataset.sub, v = +b.dataset.v; my()[k] = +my()[k] === v ? 0 : v; save();
+    $$(`[data-sub="${k}"]`, sec).forEach(x => { const on = +x.dataset.v <= my()[k]; x.classList.toggle('on', on); x.setAttribute('aria-pressed', +x.dataset.v === my()[k]); x.classList.remove('hit'); if (on) { void x.offsetWidth; x.classList.add('hit'); } });
+  });
+  $$('[data-igen]', sec).forEach(b => b.onclick = () => { my().igen = my().igen === b.dataset.igen ? '' : b.dataset.igen; save(); $$('[data-igen]', sec).forEach(x => x.setAttribute('aria-pressed', x.dataset.igen === my().igen)); });
+  let nt = 0; $('#my-note', sec).oninput = (e) => { clearTimeout(nt); const v = e.target.value; nt = setTimeout(() => { my().note = v; save(); }, 600); };
+}
+/* Tæller et tal op eller ned. Uden bevægelse, hvis brugeren har slået animationer fra. */
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el, from, to, zero = '0') {
+  if (!el) return; const show = n => { el.textContent = n ? String(n) : zero; };
+  if (still() || from === to) { show(to); return; }
+  const t0 = performance.now(), d = 650; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+  const step = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); show(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
 }
 function photoCredit(r) {
   const l = LIBM.get(r.id) || r, u = String(l.photoUrl || ''), src = /pixabay\.com/.test(u) ? 'Pixabay' : 'Wikimedia Commons';
@@ -1233,6 +1475,7 @@ function bindDetail(r) {
   $('#d-plan', m).onclick = () => planPickDay(r);
   $('#d-done', m).onclick = (e) => { r.cooked = [...(r.cooked || []), Date.now()]; touch(r); commit(); confetti(e.clientX, e.clientY); toast(`Godt gået! ${r.title} er lavet ${r.cooked.length} ${r.cooked.length === 1 ? 'gang' : 'gange'}.`); const c = $('#d-cooked', m); if (c) c.textContent = `Lavet ${r.cooked.length} ${r.cooked.length === 1 ? 'gang' : 'gange'}, senest i dag.`; };
   $('#d-share', m).onclick = () => shareRecipe(r);
+  bindMine(r, m);
 }
 function recipeText(r, f = 1) {
   const lines = [r.title.toUpperCase(), ''];
@@ -1857,7 +2100,7 @@ persist(); render(); sync.init();
 fetch('library.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(a => {
   LIB = a.map(libRecipe); LIB.forEach(r => LIBM.set(r.id, r)); libState = 'ok'; injectLib();
   const calm = () => !document.querySelector('dialog[open]') && !cook.on && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-  if (calm()) render(); else badge();
+  if (calm()) softRender(); else badge();
   /* Nyere fotos ligger samlet i ét billede pr. pakke (photos/<f>.webp, 560×420 pr. foto); fo = [kolonne, række]. */
   const packs = {}; a.forEach(x => { if (typeof x.f === 'string' && Array.isArray(x.fo)) (packs[x.f] = packs[x.f] || []).push(x); });
   for (const [k, xs] of Object.entries(packs)) {
@@ -1868,7 +2111,7 @@ fetch('library.json').then(r => { if (!r.ok) throw new Error(r.status); return r
         g.clearRect(0, 0, 560, 420); g.drawImage(im, x.fo[0] * 560, x.fo[1] * 420, 560, 420, 0, 0, 560, 420);
         const l = LIBM.get(x.id); if (l) l.photo = cv.toDataURL('image/webp', 0.85);
       }
-      if (calm()) render();
+      if (calm()) softRender();
     };
     im.src = 'photos/' + k + '.webp';
   }
